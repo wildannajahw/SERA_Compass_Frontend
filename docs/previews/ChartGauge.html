@@ -1,0 +1,12 @@
+<!-- @dsCard group="Charts" height=260 width=880 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.ChartGauge, { centerLabel: 'Seats used', centerValue: '42 / 50', data: [{ name: 'Seats', value: 42, max: 50 }, { name: 'Storage (GB)', value: 61, max: 100 }, { name: 'API calls (k)', value: 18, max: 40 }] }));
+</script>
+</body>
+</html>

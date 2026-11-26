@@ -1,0 +1,51 @@
+<!-- @dsCard group="Display" height=560 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  var statusColor = { Paid: 'success', Due: 'warning', Overdue: 'error' };
+  var seed = [
+    { id: 'INV-1048', customer: 'Northwind Labs', owner: 'Ravi Menon', status: 'Paid', issued: '18 Nov 2026', due: '18 Dec 2026', terms: 'Net 30', amount: '2,480.00' },
+    { id: 'INV-1047', customer: 'Halcyon Studio', owner: 'Lea Okafor', status: 'Due', issued: '15 Nov 2026', due: '15 Dec 2026', terms: 'Net 30', amount: '640.00' },
+    { id: 'INV-1046', customer: 'Brightline Co.', owner: 'Dana Whitfield', status: 'Overdue', issued: '02 Nov 2026', due: '16 Nov 2026', terms: 'Net 14', amount: '12,000.00' },
+    { id: 'INV-1045', customer: 'Juniper Health', owner: 'Ravi Menon', status: 'Paid', issued: '28 Oct 2026', due: '27 Nov 2026', terms: 'Net 30', amount: '3,150.00' },
+    { id: 'INV-1044', customer: 'Atlas Freight', owner: 'Mei Tanaka', status: 'Paid', issued: '21 Oct 2026', due: '20 Nov 2026', terms: 'Net 30', amount: '980.00' }
+  ];
+  function Demo() {
+    var rowsState = React.useState(seed), rows = rowsState[0], setRows = rowsState[1];
+    var hiddenState = React.useState(['terms']), hidden = hiddenState[0], setHidden = hiddenState[1];
+    var sortState = React.useState({ column: 'id', direction: 'descending' });
+    var columns = [
+      { id: 'id', header: 'Invoice', width: 120, pin: 'left', isRowHeader: true, allowsSorting: true, allowsHiding: false },
+      { id: 'customer', header: 'Customer', width: 200, allowsSorting: true, editor: 'text', validate: function (v) { return v.trim() ? null : 'Enter a customer name.'; } },
+      { id: 'owner', header: 'Owner', width: 160, editor: 'text' },
+      { id: 'status', header: 'Status', width: 130, editor: { options: [{ id: 'Paid', label: 'Paid' }, { id: 'Due', label: 'Due' }, { id: 'Overdue', label: 'Overdue' }] },
+        cell: function (r) { return h(C.BadgeWithDot, { variant: 'pill', size: 'sm', color: statusColor[r.status] }, r.status); } },
+      { id: 'issued', header: 'Issued', width: 130, allowsSorting: true },
+      { id: 'due', header: 'Due', width: 130 },
+      { id: 'terms', header: 'Terms', width: 110 },
+      { id: 'amount', header: 'Amount (USD)', width: 140, align: 'end', pin: 'right', editor: 'number', allowsSorting: true }
+    ];
+    return h('div', { className: 'flex w-full flex-col gap-3' },
+      h('div', { className: 'flex items-center justify-between' },
+        h('p', { className: 'text-sm text-tertiary' }, 'Double-click or press Enter on Customer, Owner, Status or Amount to edit.'),
+        h(C.DataGridColumnsButton, { columns: columns, hiddenColumns: hidden, onHiddenColumnsChange: setHidden })),
+      h(C.DataGrid, {
+        'aria-label': 'Invoices', columns: columns, rows: rows, selectionMode: 'multiple', defaultSelectedKeys: ['INV-1047'],
+        hiddenColumns: hidden, onHiddenColumnsChange: setHidden, sortDescriptor: sortState[0], onSortChange: sortState[1],
+        defaultExpandedKeys: ['INV-1046'],
+        onCellEdit: function (e) { setRows(rows.map(function (r) { var c = Object.assign({}, r); if (r.id === e.rowId) c[e.columnId] = e.value; return c; })); },
+        renderExpandedRow: function (r) {
+          return h(C.DescriptionList, { layout: 'stacked', columns: 3, size: 'sm', 'aria-label': r.id + ' details', items: [
+            { label: 'Payment terms', value: r.terms }, { label: 'Due', value: r.due, hint: r.status === 'Overdue' ? '10 days late' : undefined }, { label: 'Billing contact', value: 'finance@brightline.example', copyValue: 'finance@brightline.example' },
+            { label: 'Purchase order' }, { label: 'Last reminder', value: '24 Nov 2026' }, { label: 'Notes', value: 'Asked to split into two payments.' }] });
+        }
+      }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

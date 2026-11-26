@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.TagGroup, { label: 'Filters', size: 'md' },
+    h(C.TagList, { className: 'flex flex-wrap gap-2' },
+      h(C.Tag, { id: 'design' }, 'Design'), h(C.Tag, { id: 'eng', count: 12 }, 'Engineering'), h(C.Tag, { id: 'ops', isDotVisible: true }, 'Operations'))));
+</script>
+</body>
+</html>

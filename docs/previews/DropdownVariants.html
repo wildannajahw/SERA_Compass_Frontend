@@ -1,0 +1,16 @@
+<!-- @dsCard group="Actions" height=300 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex flex-col gap-6' },
+    h('div', { className: 'flex flex-wrap items-center gap-3' }, h(C.DropdownButtonSimple), h(C.DropdownButtonAdvanced), h(C.DropdownButtonLink), h(C.DropdownIconSimple), h(C.DropdownIconAdvanced), h(C.DropdownAvatar), h(C.DropdownAccountButton)),
+    h('div', { className: 'flex flex-wrap items-center gap-3' }, h(C.DropdownSearchSimple), h(C.DropdownSearchAdvanced), h(C.DropdownAccountBreadcrumb)),
+    h('div', { className: 'flex flex-wrap items-start gap-3' }, h(C.DropdownAccountCardXS), h(C.DropdownAccountCardSM), h(C.DropdownAccountCardMD)),
+    h('div', { className: 'w-[420px]' }, h(C.DropdownContextMenuSimple))));
+</script>
+</body>
+</html>

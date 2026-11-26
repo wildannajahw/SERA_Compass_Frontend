@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex items-end gap-10 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.ProgressBarCircle, { size: 'xs', value: 40 }),
+    h(C.ProgressBarCircle, { size: 'xs', value: 72, label: 'Storage' }),
+    h(C.ProgressBarHalfCircle, { size: 'xs', value: 58, label: 'Seats used' })));
+</script>
+</body>
+</html>

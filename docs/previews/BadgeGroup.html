@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-col gap-4 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.BadgeGroup, { addonText: 'New', color: 'brand', variant: 'tinted', align: 'leading', size: 'md' }, 'Custom reports are here'),
+    h(C.BadgeGroup, { addonText: 'Fixed', color: 'success', variant: 'modern', align: 'leading', size: 'md' }, 'Exports work again'),
+    h(C.BadgeGroup, { addonText: 'Beta', color: 'accent', variant: 'tinted', align: 'leading', size: 'md' }, 'Try the new report builder')));
+</script>
+</body>
+</html>

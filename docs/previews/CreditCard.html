@@ -1,0 +1,14 @@
+<!-- @dsCard group="Display" height=280 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex flex-wrap items-center gap-6' },
+    h(C.CreditCard, { variant: 'brand-dark', cardNumber: '•••• •••• •••• 4242', cardExpiration: '08/28', width: 280 }),
+    h(C.CreditCard, { variant: 'gray-light', cardNumber: '•••• •••• •••• 1881', cardHolder: 'RAVI MENON', cardExpiration: '02/27', width: 280 })));
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Display" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.FeaturedIcon, { icon: I.Rocket, color: 'brand', variant: 'tinted', size: 'lg' }),
+    h(C.FeaturedIcon, { icon: I.CircleCheck, color: 'success', variant: 'tinted', size: 'lg' }),
+    h(C.FeaturedIcon, { icon: I.TriangleExclamationPoint, color: 'warning', variant: 'outline', size: 'lg' }),
+    h(C.FeaturedIcon, { icon: I.Trash, color: 'error', variant: 'tinted', size: 'lg' }),
+    h(C.FeaturedIcon, { icon: I.Settings, color: 'gray', variant: 'modern', size: 'lg' }),
+    h(C.FeaturedIcon, { icon: I.Sparkles, color: 'accent', variant: 'tinted', size: 'lg' })));
+</script>
+</body>
+</html>

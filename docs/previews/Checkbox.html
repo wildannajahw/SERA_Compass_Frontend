@@ -1,0 +1,16 @@
+<!-- @dsCard group="Forms" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-col gap-4 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.Checkbox, { label: 'Email me weekly reports', hint: 'A summary every Monday.', defaultSelected: true }),
+    h(C.Checkbox, { label: 'Select all members', isIndeterminate: true }),
+    h(C.Checkbox, { label: 'Require two-factor sign-in' }),
+    h(C.Checkbox, { label: 'SSO (Enterprise plan)', isDisabled: true })));
+</script>
+</body>
+</html>

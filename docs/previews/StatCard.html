@@ -1,0 +1,16 @@
+<!-- @dsCard group="Display" height=360 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="grid grid-cols-2 gap-6 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.StatCard, { label: 'Revenue', icon: I.CircleDollarSign, value: '$27,300', change: { value: '11%', direction: 'up' }, period: 'vs last month', sparkline: [18, 19, 22, 21, 25, 27] }),
+    h(C.StatCard, { label: 'Churned customers', icon: I.Users, value: '14', change: { value: '3', direction: 'up', upIsGood: false }, period: 'vs last month', sparkline: [9, 10, 12, 11, 13, 14] }),
+    h(C.StatCard, { label: 'Active projects', size: 'sm', value: '42', change: { value: '0%', direction: 'flat' }, period: 'vs last month' }),
+    h(C.StatCard, { label: 'Open invoices', size: 'sm', value: '', isLoading: true, sparkline: [1, 2] })));
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms" height=420 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex w-[880px] flex-col gap-8' },
+    h(C.RadioCardGroup, { label: 'Plan', hint: 'You can change plans at any time.', orientation: 'horizontal', defaultValue: 'team', items: [
+      { id: 'starter', title: 'Starter', description: 'Up to 5 people and 10 projects.', trailing: '$0' },
+      { id: 'team', title: 'Team', description: 'Unlimited projects, roles and audit log.', trailing: h(C.Badge, { size: 'sm', color: 'brand' }, 'Popular') },
+      { id: 'enterprise', title: 'Enterprise', description: 'SSO, data residency and a dedicated contact.', trailing: 'Custom' }] }),
+    h('div', { className: 'w-96' }, h(C.RadioCardGroup, { label: 'Role', size: 'sm', indicator: 'check', defaultValue: 'member', items: [
+      { id: 'admin', title: 'Admin', description: 'Manages billing and members.', icon: I.Shield },
+      { id: 'member', title: 'Member', description: 'Creates and edits projects.', icon: I.User },
+      { id: 'viewer', title: 'Viewer', description: 'Can only view.', icon: I.Eye, isDisabled: true }] }))));
+</script>
+</body>
+</html>

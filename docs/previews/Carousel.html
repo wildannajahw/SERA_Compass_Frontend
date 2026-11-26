@@ -1,0 +1,19 @@
+<!-- @dsCard group="Display" height=320 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.Carousel.Root, { className: 'relative w-[560px]' },
+    h(C.Carousel.Content, { className: 'gap-4' }, ['Invite your team', 'Connect your data', 'Build your first report'].map(function (t, i) {
+      return h(C.Carousel.Item, { key: t, className: 'basis-full' }, h('div', { className: 'flex h-52 flex-col justify-end rounded-xl p-6 ' + ['bg-brand-50', 'bg-accent-50', 'bg-success-50'][i] },
+        h('span', { className: 'text-sm font-semibold ' + ['text-brand-700', 'text-accent-700', 'text-success-700'][i] }, 'Step ' + (i + 1)), h('span', { className: 'text-xl font-semibold text-primary' }, t))); })),
+    h('div', { className: 'mt-4 flex items-center justify-between' },
+      h(C.Carousel.IndicatorGroup, null, [0, 1, 2].map(function (i) { return h(C.Carousel.Indicator, { key: i, index: i }); })),
+      h('div', { className: 'flex gap-2' }, h(C.Carousel.PrevTrigger, { asChild: true }, h(C.ButtonUtility, { icon: I.ArrowLeft, tooltip: 'Previous', variant: 'secondary' })),
+        h(C.Carousel.NextTrigger, { asChild: true }, h(C.ButtonUtility, { icon: I.ArrowRight, tooltip: 'Next', variant: 'secondary' }))))));
+</script>
+</body>
+</html>

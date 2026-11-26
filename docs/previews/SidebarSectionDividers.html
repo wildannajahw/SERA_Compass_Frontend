@@ -1,0 +1,12 @@
+<!-- @dsCard group="Navigation" height=520 width=1280 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="relative h-[520px] [&_aside]:!static [&_aside]:!h-full [&_nav]:!static"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.SidebarNavigationSectionDividers, { activeUrl: '/projects', items: [{ label: 'Home', href: '/', icon: I.House }, { label: 'Projects', href: '/projects', icon: I.Folder }, { label: 'Reports', href: '/reports', icon: I.ChartColumn }, { divider: true }, { label: 'Team', href: '/team', icon: I.Users }, { label: 'Billing', href: '/billing', icon: I.CreditCard }, { divider: true }, { label: 'Settings', href: '/settings', icon: I.Settings }] }));
+</script>
+</body>
+</html>

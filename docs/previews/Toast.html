@@ -1,0 +1,16 @@
+<!-- @dsCard group="Feedback" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="relative h-[300px]"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(function () { React.useEffect(function () {
+      C.toast.success('Changes saved');
+      C.toast('3 invoices deleted', { action: { label: 'Undo', onAction: function () {} } });
+      C.toast.error('Export failed', { description: 'The file was too large. Try a shorter date range.' }); }, []);
+    return h(C.Toaster, { className: 'absolute' }); }));
+</script>
+</body>
+</html>

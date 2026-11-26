@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=430 width=900 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-full' }, h(C.BulkImport, {
+    noun: { singular: 'customer', plural: 'customers' }, fields: [{ id: 'name', label: 'Full name', isRequired: true, example: 'Ana Pratama' }, { id: 'email', label: 'Email', isRequired: true, type: 'email', isUnique: true, aliases: ['e-mail'], example: 'ana@example.com' }, { id: 'company', label: 'Company', example: 'Northwind Labs' }, { id: 'plan', label: 'Plan', example: 'Team', validate: function (v) { return ['Starter', 'Team', 'Enterprise'].indexOf(v) < 0 ? 'Use Starter, Team or Enterprise.' : null; } }, { id: 'seats', label: 'Seats', type: 'number', example: '12' }, { id: 'start', label: 'Start date', type: 'date', example: '2026-11-02' }],
+    onImport: function () { return new Promise(function (resolve) { setTimeout(resolve, 800); }); }, onCancel: function () {} })));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-[560px]' }, h(C.Accordion, { defaultExpandedKeys: ['billing'], chevronPosition: 'start', items: [
+    { id: 'billing', title: 'When am I billed?', content: 'On the same day each month you started your plan. Invoices are emailed to the billing contact.' },
+    { id: 'seats', title: 'Can I change the number of seats?', content: 'Yes, any time. Added seats are prorated; removed seats are credited on the next invoice.' },
+    { id: 'cancel', title: 'What happens if I cancel?', content: 'Your workspace stays read-only for 30 days, then it is deleted.' }] })));
+</script>
+</body>
+</html>

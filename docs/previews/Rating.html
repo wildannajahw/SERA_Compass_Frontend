@@ -1,0 +1,14 @@
+<!-- @dsCard group="Display" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex flex-wrap items-center gap-10' },
+    h('div', { className: 'flex items-center gap-2' }, h(C.RatingStars, { rating: 4.5 }), h('span', { className: 'text-sm font-medium text-secondary' }, '4.5 out of 5')),
+    h(C.RatingBadge, { title: 'Rated by finance teams', subtitle: '1,200+ reviews', rating: 5 })));
+</script>
+</body>
+</html>

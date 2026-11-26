@@ -1,0 +1,199 @@
+# Changelog
+
+All notable changes to Compass: the app and the design system it is built from. Versions 2.0.0 and earlier are from when this repository was only the design system, published as Compass UI. The app starts its own numbering at 0.1.0. Versions follow [semantic versioning](https://semver.org): see `CONTRIBUTING.md` for what counts as a patch, minor or major change.
+
+## Unreleased
+
+This repository is now Compass, an issue tracker, with the design system inside it.
+
+### Added
+- The Compass app in `src/`: a client-rendered app on Vite, TanStack Router and TanStack Query. A project board with drag and drop and filters kept in the URL, and an issue view that opens over the board at its own URL, with the title, description, status, priority, assignee and estimate editable in place. Changes are optimistic and roll back with a toast if saving fails. Data is a stand-in server in `src/api/db.ts`, saved to the browser's localStorage. Run it with `npm run dev`.
+- `Board`: columns of cards that people drag to change an item's stage and order, for tasks, tickets, deals or orders. Cards show a title, labels, a reference, an assignee and optional extra content, or anything you pass to `renderItem`. Columns show their count, can have a work-in-progress `limit` that warns with "Over limit", an "Add item" button and an empty state that accepts drops. `items` / `defaultItems` / `onItemsChange` hold the order, and `onItemMove` reports each move with the neighbouring items for saving a rank. Dragging works with a mouse, touch and the keyboard (Enter on a card's "Move" button, arrow keys to a position, Tab to another column, Enter to drop, Escape to cancel) and is announced to screen readers. `isReadOnly`, `isLoading`, `size` and `maxColumnHeight` are supported. A Compass original, built on React Aria's drag and drop.
+- `IssueCard`: a summary of one issue, task or ticket, for boards, backlogs and lists of related issues. It shows the `type` (task, bug, story, epic or subtask) and `priority` as an icon with the word, the `reference`, `title`, `parent`, `status`, `labels`, `dueDate` (with `isOverdue`), subtask progress, comment and attachment counts, an `estimate` and the `assignee`. `href` or `onPress` makes the title a link or button and the whole card its click target, with one focus ring around the card. `variant="plain"` drops the frame so it fits inside a `Board` card through `renderItem`. A Compass original.
+- `InlineEdit`: a value that reads as plain text and turns into a field when pressed, for editing a title, a description or a single detail in place. Enter saves and Escape cancels; leaving the field saves; `isMultiline` edits in a text area that grows, where Ctrl or Cmd + Enter saves. `validate` and `isRequired` refuse a value and keep the field open with a message. `onChange` can return a promise: the field shows "Saving…" until it settles and stays open with the error if it fails. `value` / `defaultValue` / `onChange` and `isEditing` / `onEditingChange` control it; `size` (`lg` for titles), `hint`, `errorMessage`, `placeholder`, `maxLength`, `renderValue`, `isLabelHidden`, `isActionsHidden`, `isReadOnly` and `isDisabled` are supported. Focus returns to the value after saving or cancelling from the keyboard. A Compass original.
+- `UserPicker`: picks one or more people from a searchable list that shows their pictures, for an assignee, a reviewer or a set of watchers. `selectionMode` is `single` (picks and closes, with an "Unassigned" option to clear) or `multiple` (stays open, shows stacked pictures and "+2"). `variant` is `field`, `plain` for detail panels, or `avatar` for cards and table rows. `currentUserId` lists that person first and marks them "You". Search matches names and descriptions, and `onSearchChange` with `isLoading` supports loading people from a server. `value` / `defaultValue` / `onChange` hold the picked `id`s; `label`, `isLabelHidden`, `hint`, `placeholder`, `allowsEmpty`, `maxAvatars`, `size`, `isReadOnly` and `isDisabled` are supported. A Compass original, built on React Aria.
+- `RichTextEditor`: a text editor with formatting, for descriptions, comments and notes. A toolbar with undo and redo, heading and subheading, bold, italic, underline, strikethrough, code, bulleted, numbered and check lists, quote, code block and link; `tools` picks which of them are available, and `isToolbarHidden` hides the toolbar. The usual keyboard shortcuts work, and so do typing shortcuts such as "- " for a list and "## " for a heading. `value` / `defaultValue` / `onChange` hold the content as an HTML string. `isReadOnly` shows saved content as formatted text with the same styles and drops anything outside the allowed formats. `label`, `isLabelHidden`, `placeholder`, `hint`, `errorMessage`, `size`, `minHeight`, `maxHeight`, `isDisabled` and `autoFocus` are supported. A Compass original, built on Tiptap.
+- `RichTextEditor` mentions: set `mentions` to the people who can be mentioned and typing "@" opens a list of them, filtered by name; the arrow keys move, Enter or Tab picks and Escape closes. The toolbar gains a "Mention someone" button. A mention is saved as `<span data-type="mention" data-id="…" data-label="…">@Name</span>` and shown as a tinted name. `onMentionSearchChange` supports loading people from a server, and `getMentionedIds(html)` returns the `id`s mentioned in saved content, for notifications.
+- `IssueDetailTemplate`: a page for one issue, task or ticket. An editable title and description, subtasks and comments with mentions on the left; status, assignee, reporter, watchers, story points, priority and labels on the right. Built from `InlineEdit`, `RichTextEditor`, `UserPicker`, `IssueCard`, `ActivityFeed` and `Select`.
+
+### Changed
+- Every component that was copied from Untitled UI React is rewritten as Compass's own code on React Aria Components: everything in `base/`, `application/`, `foundations/` and `shared-assets/`, plus `src/utils/` and `src/hooks/` (about 130 files). Names, props and defaults are unchanged, and each component was checked against a picture of how it looked before. No Untitled UI component code or npm package remains. The theme in `src/styles/` is still based on Untitled UI's theme structure, so `LICENSE-untitled-ui.txt` stays for it.
+- New artwork: the four illustrations (box, cloud, credit card, documents), the background patterns, the rating star and laurel, and the verified tick and online dot on avatars are redrawn. Illustrations now share one size per step (152×120, 172×136, 220×174), so layouts around them can shift by a few pixels. The `square` pattern is upright and `grid-check` is a shaded checkerboard that follows dark mode.
+- `BadgeWithFlag` shows a flag emoji built from the country code instead of loading an image from untitledui.com. Where the system has no flag emoji (Windows), it shows the two letters.
+- Sample people and workspaces in the ready-made menus, account cards and examples now use Compass's sample data (Dana Whitfield, Ravi Menon, Lea Okafor, "Compass app"). `NavAccountCard`'s default `selectedAccountId` is now `"ravi"`.
+
+### Fixed
+- `Table`: the `size` prop now works when the table is not inside a `TableCard.Root`; it was always ignored.
+- `Dropdown.Item` with `isUnstyled` now renders its children; it rendered empty. Items use their label for typeahead without `textValue`.
+- `Avatar`: a new `src` is tried again after an earlier image failed to load.
+- `RangeCalendar`: `highlightedDates` now marks those days; it was declared but ignored.
+- `QRCode` replaces the code when `value`, `size` or `options` change; it added another one each time. `GridCheck` at `size="lg"` no longer crashes.
+- `Carousel.Indicator` is named "Go to slide 1" (it read "Go to slide1"), and a render-prop `Carousel.IndicatorGroup` gets the real slide index.
+- `useClipboard` reports the copied `id` on the fallback path. `ChartArea` gradients and `LoadingIndicator` gradients no longer clash when two are on one page.
+
+- The folder is reorganised as one app project. Components are in `src/components/ui/` (they were in `src/components/` and `src/templates/`), imported with `import { … } from "@/components/ui"`. Global styles are in `src/styles/`, with `tokens.json`; fonts are in `src/fonts/`. The example pages are in `docs/previews/` (they were in `tests/visual/previews/`). `@/…` is the only import alias and points at `src/`.
+- The version restarts at 0.1.0, for the app. It was 2.0.0, the design system's version.
+- The project is renamed from Compass UI to Compass. The package is now `compass` and private; it was `@your-org/compass-ui`. The design system's README is now `docs/design-system.md`, and `README.md` describes the app.
+- `npm run build` now builds the app into `dist/`. `npm run lint` and `npm run typecheck` cover the app as well as the design system.
+- New dependencies for the app: `@tanstack/react-router`, `@tanstack/react-query`, `zod` and `fractional-indexing`, with `vite`, `@vitejs/plugin-react`, `@tailwindcss/vite` and `@tanstack/router-plugin` for the build.
+- The docs site's code samples import from `@/components/ui`, which is how the app imports components.
+- New dependencies for `RichTextEditor`: `@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extensions`, `@tiptap/extension-list`, `@tiptap/extension-mention` and `@tiptap/suggestion`. They are only loaded by apps that import `RichTextEditor`.
+- Icons now come from one local module, `@/components/ui/icons`: Lucide icons (`lucide-react`) re-exported under Lucide's own names, plus Compass's own file-type icons (`FileIcon`, a page with a label such as PDF or CSV, drawn with semantic color tokens). `@untitledui/icons` and `@untitledui/file-icons` are removed. Icon shapes changed slightly as a result, and icon names follow Lucide (`Search`, `X`, `Pencil`, `Trash`; they were `SearchLg`, `XClose`, `Edit03`, `Trash01`). To use a new icon, add it to `src/components/ui/icons/index.ts`. `RichTextEditor` uses Lucide's numbered-list and quote icons in place of hand-drawn ones, and `IssueCard` shows a bug icon for the bug type. In the docs previews the icons global is `window.CompassIcons` (it was `window.UntitledIcons`).
+
+### Removed
+- The design system package build (`npm run build:ui`, the `dist/` package, and the `exports`, `main`, `types` and `files` entries in `package.json`) and the iOS and Android token export (`npm run tokens`). The design system is used only by the app in this project.
+
+## 2.0.0 (2026-11-26)
+
+A major release. The older prop names that earlier versions deprecated, and the ones renamed in this release, are removed: see "Removed" below for what to change. The brand color also changes: primary buttons and other solid brand fills are now the logo navy.
+
+### Added
+- `CalendarView`: a calendar that lays events out by month, week or day, for schedules, bookings and due dates. A header with the date, week number, Previous/Today/Next, a view picker and optional "Add event" and search buttons. Events take a semantic `color`, can be all-day or span several days, and sit side by side when they overlap. The week and day views are a scrolling timeline of the whole day that opens at the working day, with a line at the current time; the day view has a small calendar and a details panel for the selected event, with its reminder, guests and optional duplicate, delete and edit buttons. In a container under 640px it switches to a compact layout (dots in the month, one day at a time in the week). Full keyboard support (arrow keys between days, Home/End, Page Up/Down, Enter). A Compass original.
+- `Button`: a `variant` prop for the look (`primary`, `secondary`, `tertiary`, `link`), and `color` now takes the meaning, using the same names as the other semantic colors: `brand`, `gray`, `accent`, `success`, `warning`, `error`. For example `variant="secondary" color="error"` for a destructive action, or `variant="primary" color="success"` to approve. `accent`, `success` and `warning` are new looks, as are `gray` on a primary button (a neutral solid fill) and `brand` on secondary and tertiary buttons (brand-colored text and border). With `color` unset, `primary` and `link` are brand and `secondary` and `tertiary` are gray, so the default looks are unchanged. The `ButtonVariant` and `ButtonColor` types are exported.
+- Docs site: a Foundations section with pages for colors, typography, spacing, radius, elevation, motion and layout. They are drawn from `tokens/tokens.json`, follow the light and dark switch, and each token name can be copied. Foundations appear in the sidebar, on the home page and in search.
+- `Button`: `isFlush` and `isTextVisibleWhileLoading`, which follow the `is*` naming for booleans. They replace `noTextPadding` and `showTextWhileLoading`.
+- Boolean props that follow the `is*` naming on Compass originals: `Card.Root` `isInteractive`, `DescriptionList` `isDivided`, `FilterBar` `isSearchHidden`, `PageHeader` `isDivided`, `Popover` `isArrowVisible`, `SectionHeader` `isDivided`, and `SectionFooter` `isSticky` and `isDivided`.
+- `ButtonUtility`: a `variant` prop (`secondary`, `tertiary`) for the look, replacing `color`, which held looks rather than meanings.
+- `Badge`, `BadgeWithDot`, `BadgeWithIcon`, `BadgeWithFlag`, `BadgeWithImage`, `BadgeWithButton` and `BadgeIcon`: a `variant` prop for the look (`pill`, `rounded`, `modern`), replacing `type`. The `BadgeVariant` type is exported.
+- `BadgeGroup`: a `variant` prop for the look (`tinted`, `modern`), replacing `theme`. The `BadgeGroupVariant` type is exported.
+- `FeaturedIcon`: a `variant` prop for the look (`tinted`, `gradient`, `solid`, `outline`, `modern`, `modern-neue`), replacing `theme`. The `FeaturedIconVariant` type is exported.
+- `TabList` (`Tabs.List`): a `variant` prop for the look, replacing `type`, with the same values (`underline`, `line`, `button-brand`, `button-gray`, `button-border`, `button-minimal`).
+- A `variant` prop for the look on `LoadingIndicator`, `CreditCard` (both replacing `type`), `AppStoreButton`, `GooglePlayButton`, `GalaxyStoreButton`, `AppGalleryButton`, `CloseButton`, `SocialButton` and `RatingBadge` (replacing `theme`). The values are unchanged.
+- Boolean props that follow the `is*` naming on the restyled components:
+  - `Avatar` and `AvatarLabelGroup`: `isRounded`, `isBordered`, `isVerified`, `isFocusable`. `AvatarProfilePhoto`: `isVerified`.
+  - `Input`, `InputDate`, `InputFile`, `InputGroup`, `InputNumber`, `PaymentInput`, `InputTags`, `TextArea`, `Select`, `ComboBox`, `MultiSelect`: `isRequiredIndicatorHidden`. `InputTags`: `allowsDuplicates`.
+  - `ComboBox` and `TagSelect`: `isShortcutVisible`. `MultiSelect`: `isFooterVisible`, `isSearchVisible`.
+  - `HeaderNavigationBase`: `isBorderHidden`, `isCentered`. `SidebarNavigationSimple`: `isAccountCardVisible`, `isBorderHidden`. `SidebarNavigationSlim`: `isBorderHidden`, `isRightBorderHidden`.
+  - `Tabs.List`: `isFullWidth`. `PaginationDot` and `PaginationLine`: `isFramed`. `PaginationPageDefault`, `PaginationPageMinimalCenter` and `PaginationCardDefault`: `isRounded`.
+  - `Tag`: `isDotVisible`, `isAvatarBorderVisible`. `Toggle`: `isSlim`. `Tooltip`: `isArrowVisible`. `Dropdown.Item`: `isUnstyled`. `ChartBar`: `isStacked`. `RangeCalendar`: `isOutOfRangeVisible`, `isPresetsVisibleOnDesktop`. File upload list items: `isFailed`.
+- Tokens `bg-success-strong`, `bg-success-strong_hover`, `bg-warning-strong` and `bg-warning-strong_hover`: filled surfaces dark enough for white text at 4.5:1, used by the primary success and warning buttons. `bg-success-solid` and `bg-warning-solid` are unchanged.
+
+### Changed
+- Accent palette (`palette-accent-100` to `palette-accent-950`) now follows the orange in the Compass logo: `300` is the logo's amber (`#ffb300`), `400` its mid orange (`#fa8700`) and `600` its red-orange (`#ee3c00`); the darker steps continue that red-orange. Every accent token, tint and component built on the scale shifts with it (accent alerts, badges, buttons, chart colors that use accent). `25` and `50` are unchanged. Text and fill contrast is the same or slightly higher, except white on the dark-mode `bg-accent-solid_hover`, which drops from 4.29:1 to 3.98:1.
+- Dark mode: `text-accent-primary` and the `accent-700` tint now use `palette-accent-400` (the logo's mid orange) instead of `palette-accent-300`, so accent text stays orange and is not mistaken for warning yellow. Contrast is 8.05:1 on the page and 6.31:1 on `bg-accent-primary`.
+- Brand palette re-centred on the logo navy: `palette-brand-500` is now `#002e79` (it was step 900). Steps 25 to 200 are unchanged, `300` (`#0c97f7`) and `400` (`#0162d4`) are the bright blues, and `600` to `950` are darker navies. The old bright `500` to `800` no longer exist as separate steps.
+- Every token that pointed at a brand step now points at the new step closest in lightness, so links, icons, focus rings, tints and brand sections keep roughly their previous look and contrast. Several brand role tints now share a color as a result (`brand-200`/`brand-300`, `brand-400`/`brand-500`, `brand-600`/`brand-700`, `brand-800`/`brand-900` in light).
+- The main brand fill `bg-brand-solid` is the navy `palette-brand-500` in the light theme, with `palette-brand-600` on hover (it was bright blue `#0075E2` with `#0e5dbb` on hover). Primary buttons, selected checkboxes, radios and toggles change from bright blue to navy; white text on it is 12.6:1. In the dark theme it is `palette-brand-400` with `palette-brand-300` on hover, because navy is nearly invisible on the dark page.
+- `Button` docs: every prop description is rewritten to say what the prop does and when to use it. On the docs page `href` is no longer marked required, and `variant`, `color` and `size` list their current values in order, without the deprecated combined `color` values.
+- Docs: the 16 props that had no description now have one (`DataGrid`, `FilterBar`, `RadioCardGroup`, `DateRangeFilter`, `BackgroundPattern`), and `href` is no longer marked required on `ButtonUtility` and `SocialButton`.
+
+### Removed
+Every prop below is gone; TypeScript reports each place that still passes one. Use the new name. Behavior and defaults are unchanged.
+
+- Looks, now `variant`:
+  - `type` on the badge components (`pill-color` is now `pill`, `color` is `rounded`, `modern` is unchanged), `Tabs.List`, `LoadingIndicator` and `CreditCard` (values unchanged).
+  - `theme` on `BadgeGroup` (`light` is now `tinted`), `FeaturedIcon` (`light` is now `tinted`, `dark` is `solid`), the app store buttons, `CloseButton`, `SocialButton` and `RatingBadge` (values unchanged).
+  - `color` on `ButtonUtility` (values unchanged).
+- `Button`: the combined `color` values and the `ButtonLegacyColor` type. Replace `color="secondary"` with `variant="secondary"` (likewise `tertiary`), `color="primary"` with nothing, `color="link-color"` with `variant="link"`, `color="link-gray"` with `variant="link" color="gray"`, and `color="primary-destructive"` with `variant="primary" color="error"` (likewise for `secondary-`, `tertiary-` and `link-destructive`).
+- `Alert`: `tone` and the `AlertTone` type (use `color`; `info` is `brand`).
+- `Button`: `noTextPadding` (use `isFlush`) and `showTextWhileLoading` (use `isTextVisibleWhileLoading`).
+- `PinInput.Root`: `disabled` and `invalid` (use `isDisabled` and `isInvalid`). `SocialButton`: `disabled` (use `isDisabled`).
+- Booleans, now `is*`:
+  - `Card.Root` `interactive` (`isInteractive`); `DescriptionList`, `PageHeader`, `SectionHeader` and `SectionFooter` `divider` (`isDivided`); `SectionFooter` `sticky` (`isSticky`); `FilterBar` `hideSearch` (`isSearchHidden`); `Popover` and `Tooltip` `arrow` (`isArrowVisible`).
+  - Avatar family and pagination: `rounded` (`isRounded`), `border` (`isBordered`), `verified` (`isVerified`), `focusable` (`isFocusable`), `framed` (`isFramed`).
+  - Inputs and selects: `hideRequiredIndicator` (`isRequiredIndicatorHidden`), `allowDuplicates` (`allowsDuplicates`), `shortcut` on `ComboBox` and `TagSelect` (`isShortcutVisible`), `showFooter` (`isFooterVisible`), `showSearch` (`isSearchVisible`).
+  - Navigation: `hideBorder` (`isBorderHidden`), `hideRightBorder` (`isRightBorderHidden`), `centered` (`isCentered`), `showAccountCard` (`isAccountCardVisible`), `fullWidth` on `Tabs.List` (`isFullWidth`).
+  - Others: `Tag` `dot` (`isDotVisible`) and `avatarContrastBorder` (`isAvatarBorderVisible`), `Toggle` `slim` (`isSlim`), `Dropdown.Item` `unstyled` (`isUnstyled`), `ChartBar` `stacked` (`isStacked`), `RangeCalendar` `showOutOfRangeDates` (`isOutOfRangeVisible`) and `showPresetsOnDesktop` (`isPresetsVisibleOnDesktop`), file upload list items `failed` (`isFailed`).
+- Props that never had any effect: `contrastBorder` on `Avatar`, `AvatarLabelGroup` and `AvatarProfilePhoto`, and `avatarRounded` on `SidebarNavigationSimple`. Delete them where they are passed.
+
+## 1.5.2 (2026-11-26)
+
+### Added
+- Component docs site (`npm run docs`, then http://localhost:4173/docs/): a page per component with a live playground, a control for every prop that can be set from a form (text, numbers, switches, choices, icons, and JSON for lists such as `items` or `columns`), the code for the current props, a props table read from the TypeScript source, usage guidance and the existing examples. Light and dark, searchable, built with Compass itself. `npm run build:docs` writes the static site to `docs-dist/` for hosting.
+- `docs/registry.tsx` (the pages and their starting props) and `docs/content/*.md` (the guidance for each page).
+
+## 1.5.1 (2026-11-26)
+
+### Added
+- `npm run preview`: a gallery of every component at http://localhost:4173 for manual testing, with search, a light and dark switch and a "Tested" checklist.
+
+## 1.5.0 (2026-11-26)
+
+Back-office components: a data grid, a record detail view, a permission matrix, CSV import and date range presets. All are Compass originals. Nothing existing changes, and `Table` stays as it is for short, simple tables.
+
+### Added
+- `DataGrid`: a data table driven by a `columns` list. Columns can be resized (drag, double-click to reset, or Shift+Left/Right), pinned to the left or right edge, and hidden, from a menu on each heading. Cells can be edited in place with a text, number or option editor and a `validate` check. Rows can expand to show details. With `height`, only the rows in view are rendered, so 10,000+ rows scroll smoothly. Full keyboard support (arrow keys, Home/End, Page Up/Down, Enter or F2 to edit).
+- `DataGridColumnsButton`: a toolbar button listing every column with a checkbox, to show and hide columns.
+- `DescriptionList`: read-only label and value pairs for record pages and side panels. `horizontal` or `stacked` layout, copy buttons, hints, a per-row action, a dash for empty values and a loading state.
+- `PermissionMatrix`: roles across the top, permissions down the side, grouped by area. A group's checkbox grants or removes the whole group. Roles and single permissions can be locked; `isReadOnly` shows ticks instead of checkboxes.
+- `BulkImport`: CSV import in three steps (upload, match columns, review). Detects the delimiter, matches columns to fields by name, checks required, number, email, date, unique and custom rules, lists every problem by row, downloads a problem report and a template, and imports the valid rows. `parseCsv` is exported on its own.
+- `DateRangeFilter`: one button with quick ranges ("Last 30 days", "This quarter", "Year to date") and a calendar for custom ranges.
+- `FilterBar`: `dateRange`, `defaultDateRange`, `onDateRangeChange`, `dateRangePresets` and `dateRangeLabel` add that date filter to the bar.
+- `dateRangePresets` and `defaultDateRangePresets`: 14 ready-made ranges, including last 7/30/90 days, this and last quarter, and year to date.
+- `DateRangePicker`: `presets` replaces the built-in shortcut list beside the calendar.
+- Behavior tests (`npm run test:behavior`, also part of `npm run test:visual`): keyboard, editing, pinning, virtualization, permissions and import are checked in a real browser, not only by screenshot.
+- Visual-test previews for all of the above.
+
+### Fixed
+- `NativeSelect`: the label and the select shared one id, and a select without a visible label ignored `aria-label`. Screen readers now read the right name.
+
+## 1.4.0 (2026-11-25)
+
+New Compass components for patterns Untitled UI only offers in its paid tier, designed and written from scratch (no Untitled UI PRO code or designs).
+
+### Added
+- `FilterBar`: search, saved views with counts, removable filter chips with "Clear all", an actions slot and an announced result count.
+- `SectionHeader` and `SectionFooter`: the title row and action row of a section inside a page; the footer can stick to the bottom of a long form.
+- `ActivityFeed` and `ActivityComment`: who did what, as a timeline or a list, grouped by day, with unread markers, a loading state and an empty state.
+- `RadioCardGroup`: one choice shown as cards (plans, roles, formats), horizontal or vertical, with a radio or check indicator and field validation.
+- Visual-test previews for all four.
+
+## 1.3.0 (2026-11-25)
+
+Caught up with Untitled UI's free components as of 18 Nov 2026.
+
+### Added
+- RatingStars and RatingBadge; QRCode (new dependency: `qr-code-styling`); CreditCard with a neutral network mark and a `networkLogo` slot.
+- `theme="outline"` on the app-store buttons.
+- ChartRadar, ChartGauge (activity rings) and `variant="pie"` on ChartDonut.
+- `parseDate`, `today` and `getLocalTimeZone` exported for Calendar and DatePicker values.
+- Visual-test previews for Calendar, the dropdown variants, Illustrations, Logo, Rating, QRCode, CreditCard, ChartRadar and ChartGauge.
+
+### Fixed
+- Calendar and RangeCalendar ignored `value` / `defaultValue` (and didn't call `onChange`) when used outside a DatePicker.
+
+## 1.2.0 (2026-11-25)
+
+Component API review against Primer, Polaris, React Spectrum, Carbon, Atlassian, MUI, Chakra and Tremor. No breaking changes: renamed props keep their old names as deprecated aliases.
+
+### Added
+- `errorMessage` on Input, InputGroup, InputNumber, PaymentInput, InputDate, InputTags, TextArea, Select, ComboBox, MultiSelect and TagSelect. It shows under the hint while the field is invalid, so help text stays visible.
+- `isLoading` on Select and ComboBox (spinner, `aria-busy`).
+- `size="lg"` on TextArea; `color="accent"` on FeaturedIcon and BadgeGroup.
+- Alert: `color` (`gray`, `brand`, `accent`, `success`, `warning`, `error`) and `icon` (non-status colors only).
+- Card: `variant` (`outlined`, `elevated`, `plain`), `padding` (`none`–`lg`), `Card.Header` `icon`.
+- StatCard: `size`, `isLoading`, `change.direction: "flat"`.
+- Accordion: `size`, `chevronPosition`, `expandedKeys` / `onExpandedChange`, `isDisabled`, per-item `description` / `isDisabled`.
+- Breadcrumbs: `size`, `maxVisibleItems` (collapses the middle into a "…" button).
+- Stepper: `size`, per-step `status` (including `error`) and `isDisabled`, `onStepPress`.
+- Popover: `size`, `arrow`, `isOpen` / `onOpenChange`.
+- Kbd: `size`; new `KbdShortcut` that shows ⌘ or Ctrl for the platform.
+- Skeleton: `variant`, `animation`; `SkeletonAvatar` `size`.
+- PinInput: `isDisabled`, `isInvalid`.
+- JSDoc descriptions on every public prop (752).
+
+### Deprecated
+- Alert `tone` (use `color`; `info` becomes `brand`).
+- PinInput `disabled` / `invalid` (use `isDisabled` / `isInvalid`).
+
+## 1.1.0 (2026-11-25)
+
+### Added
+- Components: Alert, Toast (`toast()`, `toast.success()`, `Toaster`), Card, Breadcrumbs, Skeleton (`SkeletonText`, `SkeletonAvatar`, `SkeletonRegion`), CommandPalette (with `useCommandPaletteShortcut`), Accordion, Stepper, Popover, Divider, Kbd, StatCard, PageHeader.
+- Page templates: Dashboard, Settings, List/detail, Data table (filters, bulk actions, undo), Form (validation and error summary), Sign in, Sign up, Onboarding, Page states (empty, loading, error), plus `AppShell`.
+- Tokens: `duration-*`, `ease-*`, `bp-*`, layout (`container-max`, `content-readable`, `sidebar-width`, `header-height`, `page-gutter`) and `z-*`, with matching Tailwind classes (`duration-moderate`, `ease-enter`, `max-w-readable`, `z-modal`).
+- Chart palette: `chart-1` to `chart-8`, each at least 3:1 against the page in both themes.
+- `focusRing`: the one focus style for custom controls.
+- Reduced-motion support in the theme.
+- Tooling: `compass/no-raw-colors` ESLint rule, Playwright visual tests, iOS and Android token export.
+
+### Changed
+- App-store buttons (dark variant) use `bg-primary-solid` instead of a hard-coded color.
+- `FormField` accepts validation `rules`.
+
+### Removed
+- `focus-shadow` token (replaced by `focusRing`).
+
+## 1.0.0
+
+- Untitled UI React's open-source components with the Compass brand: palettes from the logo, role-named tints (`neutral`, `brand`, `accent`, `error`, `warning`, `success`), WCAG AA text contrast fixes, Geist fonts, elevation shadows, Compass logo, theme switching with `data-theme`.

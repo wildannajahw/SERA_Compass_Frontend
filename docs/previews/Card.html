@@ -1,0 +1,16 @@
+<!-- @dsCard group="Display" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="grid grid-cols-2 gap-6 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.Card.Root, null, h(C.Card.Header, { title: 'Payment method', description: 'Used for your monthly invoice.', actions: h(C.Button, { size: 'sm', variant: 'tertiary' }, 'Edit') }),
+      h(C.Card.Content, null, h('p', { className: 'text-sm font-medium text-primary' }, 'Card ending 4242'), h('p', { className: 'text-sm text-tertiary' }, 'Expires 08/2028')),
+      h(C.Card.Footer, null, h(C.Button, { variant: 'secondary', size: 'sm' }, 'Remove'), h(C.Button, { size: 'sm' }, 'Make default'))),
+    h(C.Card.Root, { variant: 'elevated', padding: 'sm', isInteractive: true }, h(C.Card.Header, { icon: I.Folder, title: 'Atlas redesign', description: '12 tasks · due 2 Dec' }), h(C.Card.Content, null, h(C.ProgressBar, { value: 64, labelPosition: 'right' })))));
+</script>
+</body>
+</html>

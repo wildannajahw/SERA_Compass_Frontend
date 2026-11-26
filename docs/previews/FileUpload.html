@@ -1,0 +1,17 @@
+<!-- @dsCard group="Forms" height=420 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex w-[520px] flex-col gap-6' }, h(C.InputFile, { label: 'Contract', hint: 'PDF, up to 10 MB.', acceptedFileTypes: ['application/pdf'] }), h(C.FileUpload.Root, null,
+    h(C.FileUpload.DropZone, { hint: 'PDF, PNG or JPG (max. 10 MB)' }),
+    h(C.FileUpload.List, null,
+      h(C.FileUpload.ListItemProgressBar, { name: 'Q3-report.pdf', size: 2400000, progress: 100, type: 'pdf' }),
+      h(C.FileUpload.ListItemProgressBar, { name: 'brand-guidelines.png', size: 5100000, progress: 62, type: 'png' }),
+      h(C.FileUpload.ListItemProgressBar, { name: 'contract-scan.jpg', size: 12800000, progress: 0, isFailed: true, type: 'jpg' })))));
+</script>
+</body>
+</html>

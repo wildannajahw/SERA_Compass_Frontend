@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms" height=590 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  var groups = [
+    { id: 'billing', name: 'Billing', description: 'Invoices, refunds and payment methods', permissions: [
+      { id: 'invoice.view', name: 'View invoices' }, { id: 'invoice.create', name: 'Create and send invoices' },
+      { id: 'refund.issue', name: 'Issue refunds', description: 'Up to the refund limit set in Billing settings.' }, { id: 'billing.export', name: 'Export billing data' }] },
+    { id: 'customers', name: 'Customers', permissions: [
+      { id: 'customer.view', name: 'View customers' }, { id: 'customer.edit', name: 'Edit customer details' }, { id: 'customer.delete', name: 'Delete customers' }] },
+    { id: 'team', name: 'Team', permissions: [
+      { id: 'member.invite', name: 'Invite people' }, { id: 'role.manage', name: 'Change roles and permissions', lockedRoles: ['admin'] }] }
+  ];
+  var all = []; groups.forEach(function (g) { g.permissions.forEach(function (p) { all.push(p.id); }); });
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-full' }, h(C.PermissionMatrix, {
+    size: 'sm',
+    roles: [{ id: 'owner', name: 'Owner', isLocked: true }, { id: 'admin', name: 'Admin' }, { id: 'finance', name: 'Finance' }, { id: 'support', name: 'Support' }, { id: 'viewer', name: 'Viewer' }],
+    groups: groups,
+    defaultValue: { owner: all, admin: all, finance: ['invoice.view', 'invoice.create', 'refund.issue', 'billing.export', 'customer.view'],
+      support: ['invoice.view', 'customer.view', 'customer.edit'], viewer: ['invoice.view', 'customer.view'] } })));
+</script>
+</body>
+</html>

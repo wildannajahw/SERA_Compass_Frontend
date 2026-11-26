@@ -1,0 +1,13 @@
+<!-- @dsCard group="Charts" height=360 width=880 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-[560px]' }, h(C.ChartRadar, { angleKey: 'day', series: [{ key: 'visits', label: 'Visits' }, { key: 'signups', label: 'Sign-ups' }],
+    data: [{ day: 'Mon', visits: 80, signups: 40 }, { day: 'Tue', visits: 60, signups: 100 }, { day: 'Wed', visits: 60, signups: 20 }, { day: 'Thu', visits: 20, signups: 60 }, { day: 'Fri', visits: 40, signups: 20 }, { day: 'Sat', visits: 90, signups: 70 }, { day: 'Sun', visits: 70, signups: 50 }] })));
+</script>
+</body>
+</html>

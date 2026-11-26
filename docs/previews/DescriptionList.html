@@ -1,0 +1,24 @@
+<!-- @dsCard group="Display" height=390 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'grid w-full grid-cols-2 items-start gap-6' },
+    h(C.Card.Root, null, h(C.Card.Content, null, h(C.DescriptionList, { 'aria-label': 'Customer details', size: 'sm', items: [
+      { label: 'Customer', value: 'Brightline Co.' },
+      { label: 'Customer ID', value: 'cus_8Hq2LmX4', copyValue: 'cus_8Hq2LmX4' },
+      { label: 'Status', value: h(C.BadgeWithDot, { variant: 'pill', size: 'sm', color: 'success' }, 'Active') },
+      { label: 'Billing email', value: 'finance@brightline.example', hint: 'Invoices and receipts go here.', action: h(C.Button, { variant: 'link', size: 'sm' }, 'Edit') },
+      { label: 'Tax ID' },
+      { label: 'Account owner', value: 'Dana Whitfield' }] }))),
+    h(C.Card.Root, null, h(C.Card.Content, null, h(C.DescriptionList, { 'aria-label': 'Invoice details', layout: 'stacked', columns: 2, items: [
+      { label: 'Invoice', value: 'INV-1046', copyValue: 'INV-1046' }, { label: 'Amount', value: '$12,000.00' },
+      { label: 'Issued', value: '02 Nov 2026' }, { label: 'Due', value: '16 Nov 2026', hint: '10 days late' },
+      { label: 'Payment method' }, { label: 'Terms', value: 'Net 14' },
+      { label: 'Billing address', value: '48 Harbor Road, Level 6, Singapore 049213', span: 'full' }] })))));
+</script>
+</body>
+</html>

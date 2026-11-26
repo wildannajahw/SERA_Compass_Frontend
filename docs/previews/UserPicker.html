@@ -1,0 +1,37 @@
+<!-- @dsCard group="Forms" height=560 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  var users = [
+    { id: 'lea', name: 'Lea Okafor', description: 'lea@company.com' },
+    { id: 'ravi', name: 'Ravi Menon', description: 'ravi@company.com' },
+    { id: 'dana', name: 'Dana Whitfield', description: 'dana@company.com' },
+    { id: 'mei', name: 'Mei Tanaka', description: 'mei@company.com' },
+    { id: 'tomas', name: 'Tomás Reyes', description: 'tomas@company.com' },
+    { id: 'ana', name: 'Ana Pratama', description: 'No access to this project', isDisabled: true }];
+  var Demo = function () {
+    var s = React.useState('Nothing picked yet.'), log = s[0], setLog = s[1];
+    var picked = function (name) { return function (v) { setLog('Picked ' + name + ': ' + JSON.stringify(v)); }; };
+    return h('div', { className: 'flex w-[1052px] flex-col gap-6' },
+      h('div', { className: 'grid grid-cols-3 items-start gap-x-10 gap-y-8' },
+        h(C.UserPicker, { label: 'Assignee', users: users, currentUserId: 'dana', defaultValue: ['ravi'], hint: 'Gets notified about changes.', onChange: picked('assignee') }),
+        h(C.UserPicker, { label: 'Reviewer', users: users, onChange: picked('reviewer') }),
+        h(C.UserPicker, { label: 'Watchers', users: users, selectionMode: 'multiple', defaultValue: ['lea', 'mei', 'ravi', 'tomas'], onChange: picked('watchers') }),
+        h(C.UserPicker, { label: 'Owner', variant: 'plain', size: 'sm', users: users, defaultValue: ['mei'], allowsEmpty: false, onChange: picked('owner') }),
+        h(C.UserPicker, { label: 'Approver', users: users, defaultValue: ['lea'], isReadOnly: true }),
+        h(C.UserPicker, { label: 'Lead', users: users, defaultValue: ['tomas'], isDisabled: true }),
+        h('div', { className: 'flex items-center gap-4' },
+          h(C.UserPicker, { label: 'Card assignee', variant: 'avatar', users: users, defaultValue: ['lea'], onChange: picked('card assignee') }),
+          h(C.UserPicker, { label: 'Card reviewer', variant: 'avatar', users: users, onChange: picked('card reviewer') }),
+          h(C.UserPicker, { label: 'Card watchers', variant: 'avatar', selectionMode: 'multiple', users: users, defaultValue: ['dana', 'ravi'], onChange: picked('card watchers') })),
+        h(C.UserPicker, { label: 'Teammate', users: [], isLoading: true })),
+      h('p', { 'data-testid': 'log', className: 'text-sm text-tertiary' }, log));
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

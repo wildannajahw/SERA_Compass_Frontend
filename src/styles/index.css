@@ -1,0 +1,12 @@
+/* The app's one stylesheet: Tailwind, its two plugins, then the Compass tokens and theme. */
+@import "tailwindcss";
+@plugin "tailwindcss-react-aria-components";
+@plugin "tailwindcss-animate";
+@import "./compass-variables.css";
+@import "./compass-theme.css";
+
+@layer base {
+    body {
+        @apply bg-primary font-body text-primary;
+    }
+}

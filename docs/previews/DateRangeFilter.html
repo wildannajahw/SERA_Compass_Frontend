@@ -1,0 +1,22 @@
+<!-- @dsCard group="Forms" height=560 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  var last30 = C.dateRangePresets.last30Days.getRange(C.today(C.getLocalTimeZone()), 'en-US');
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex w-full flex-col gap-8' },
+    h(C.FilterBar, { searchPlaceholder: 'Search invoices', defaultDateRange: last30, dateRangeLabel: 'Issued', onDateRangeChange: function () {}, resultCount: '31 invoices',
+      views: [{ id: 'all', label: 'All', count: 248 }, { id: 'unpaid', label: 'Unpaid', count: 31 }],
+      actions: h(C.Button, { variant: 'secondary', iconLeading: I.ListFilter }, 'Filters') }),
+    h('div', { className: 'flex items-center gap-3' },
+      h(C.DateRangeFilter, { label: 'Created', defaultValue: C.dateRangePresets.thisQuarter.getRange(C.today(C.getLocalTimeZone()), 'en-US') }),
+      h(C.DateRangeFilter, { label: 'Paid' }),
+      h(C.DateRangeFilter, { label: 'Period', allTimeLabel: null, allowsCustomRange: false, size: 'md',
+        presets: [C.dateRangePresets.thisMonth, C.dateRangePresets.lastMonth, C.dateRangePresets.thisQuarter, C.dateRangePresets.lastQuarter, C.dateRangePresets.thisYear],
+        defaultValue: C.dateRangePresets.thisMonth.getRange(C.today(C.getLocalTimeZone()), 'en-US') }))));
+</script>
+</body>
+</html>

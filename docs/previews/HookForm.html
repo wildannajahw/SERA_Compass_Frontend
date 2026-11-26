@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(function () { var form = C.useForm({ defaultValues: { name: '', email: '' }, mode: 'onTouched' });
+    return h(C.HookForm, { form: form, className: 'flex w-96 flex-col gap-4', onSubmit: form.handleSubmit(function () {}) },
+      h(C.FormField, { name: 'name', control: form.control, rules: { required: 'Enter your name.' } }, function (c) {
+        return h(C.Input, { label: 'Name', placeholder: 'Dana Whitfield', value: c.field.value, onChange: c.field.onChange, onBlur: c.field.onBlur, isInvalid: !!c.fieldState.error, hint: c.fieldState.error && c.fieldState.error.message }); }),
+      h(C.FormField, { name: 'email', control: form.control, rules: { required: 'Enter an email address.', pattern: { value: /.+@.+\..+/, message: 'Enter an email like name@company.com.' } } }, function (c) {
+        return h(C.Input, { label: 'Work email', placeholder: 'dana@company.com', icon: I.Mail, value: c.field.value, onChange: c.field.onChange, onBlur: c.field.onBlur, isInvalid: !!c.fieldState.error, hint: c.fieldState.error && c.fieldState.error.message }); }),
+      h(C.Button, { type: 'submit' }, 'Create account')); }));
+</script>
+</body>
+</html>

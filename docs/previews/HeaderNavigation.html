@@ -1,0 +1,13 @@
+<!-- @dsCard group="Navigation" height=160 width=1280 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="relative"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.HeaderNavigationBase, { activeUrl: '/dashboard', items: [{ label: 'Home', href: '/' }, { label: 'Dashboard', href: '/dashboard' }, { label: 'Projects', href: '/projects' }, { label: 'Reports', href: '/reports' }, { label: 'Team', href: '/team' }],
+    subItems: [{ label: 'Overview', href: '/dashboard' }, { label: 'Analytics', href: '/dashboard/analytics' }, { label: 'Saved reports', href: '/dashboard/saved' }] }));
+</script>
+</body>
+</html>

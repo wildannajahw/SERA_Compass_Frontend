@@ -1,0 +1,25 @@
+<!-- @dsCard group="Actions" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-col gap-4 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h('div', { className: 'flex flex-wrap items-center gap-3' },
+      h(C.Button, { variant: 'primary', iconLeading: I.Plus }, 'Create project'),
+      h(C.Button, { variant: 'secondary' }, 'Export CSV'),
+      h(C.Button, { variant: 'tertiary', iconLeading: I.ListFilter }, 'Filter'),
+      h(C.Button, { variant: 'link' }, 'Learn more'),
+      h(C.Button, { variant: 'primary', color: 'error', iconLeading: I.Trash }, 'Delete')),
+    h('div', { className: 'flex flex-wrap items-center gap-3' },
+      h(C.Button, { size: 'sm' }, 'Small'), h(C.Button, { size: 'md' }, 'Medium'), h(C.Button, { size: 'lg' }, 'Large'),
+      h(C.Button, { isLoading: true, isTextVisibleWhileLoading: true }, 'Saving'), h(C.Button, { isDisabled: true }, 'Disabled')),
+    [['brand', 'Create', I.Plus], ['gray', 'Archive', I.Archive], ['error', 'Delete', I.Trash], ['success', 'Approve', I.Check], ['warning', 'Override', I.TriangleExclamationPoint], ['accent', 'Upgrade', I.Sparkles]].map(function (c) {
+      return h('div', { key: c[0], className: 'flex flex-wrap items-center gap-3' },
+        ['primary', 'secondary', 'tertiary', 'link'].map(function (v) { return h(C.Button, { key: v, variant: v, color: c[0], iconLeading: c[2] }, c[1]); }));
+    })));
+</script>
+</body>
+</html>

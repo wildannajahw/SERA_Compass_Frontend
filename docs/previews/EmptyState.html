@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex justify-center p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.EmptyState, { size: 'md' },
+    h(C.EmptyState.Header, null, h(C.EmptyState.FeaturedIcon, { icon: I.Search, color: 'gray' })),
+    h(C.EmptyState.Content, null, h(C.EmptyState.Title, null, 'No invoices yet'), h(C.EmptyState.Description, null, 'Invoices appear here after your first payment.')),
+    h(C.EmptyState.Footer, null, h(C.Button, { variant: 'secondary' }, 'View plans'), h(C.Button, { iconLeading: I.Plus }, 'Add payment method'))));
+</script>
+</body>
+</html>

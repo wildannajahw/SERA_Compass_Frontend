@@ -1,0 +1,20 @@
+<!-- @dsCard group="Feedback" height=520 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="relative h-[520px]"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.SlideoutMenu, { isOpen: true, isDismissable: true },
+    h(C.SlideoutMenu.Header, { onClose: function () {} },
+      h('h2', { className: 'text-lg font-semibold text-primary' }, 'Edit member'),
+      h('p', { className: 'mt-1 text-sm text-tertiary' }, 'Changes apply to every project this person can access.')),
+    h(C.SlideoutMenu.Content, null,
+      h(C.Input, { label: 'Name', defaultValue: 'Dana Whitfield' }),
+      h(C.Input, { label: 'Email', defaultValue: 'dana@company.com', icon: I.Mail }),
+      h(C.Toggle, { label: 'Admin access', hint: 'Can manage billing and members.' })),
+    h(C.SlideoutMenu.Footer, null, h('div', { className: 'flex justify-end gap-3' }, h(C.Button, { variant: 'secondary' }, 'Cancel'), h(C.Button, null, 'Save changes')))));
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Display" height=130 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.Avatar, { initials: 'OR', size: 'sm' }), h(C.Avatar, { initials: 'PB', size: 'md', status: 'online' }),
+    h(C.Avatar, { initials: 'LS', size: 'lg', isVerified: true }), h(C.Avatar, { size: 'xl' }),
+    h(C.AvatarLabelGroup, { size: 'md', initials: 'DW', title: 'Dana Whitfield', subtitle: 'dana@company.com' }),
+    h('div', { className: 'flex items-center' }, h('div', { className: 'flex -space-x-2' }, h(C.Avatar, { initials: 'RM', size: 'sm', className: 'ring-2 ring-bg-primary' }), h(C.Avatar, { initials: 'LO', size: 'sm', className: 'ring-2 ring-bg-primary' }), h(C.Avatar, { initials: '+5', size: 'sm', className: 'ring-2 ring-bg-primary' })), h(C.AvatarAddButton, { size: 'sm', className: 'ml-2' })),
+    h(C.Avatar, { initials: 'MT', size: 'md', count: 3 })));
+</script>
+</body>
+</html>

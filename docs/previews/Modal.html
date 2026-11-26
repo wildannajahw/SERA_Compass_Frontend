@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=380 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.ModalOverlay, { isOpen: true, isDismissable: true },
+    h(C.Modal, { className: 'max-w-100' }, h(C.Dialog, null,
+      h('div', { className: 'w-full p-6' },
+        h(C.FeaturedIcon, { icon: I.Trash, color: 'error', variant: 'tinted', size: 'lg' }),
+        h('h2', { className: 'mt-4 text-lg font-semibold text-primary' }, 'Delete project?'),
+        h('p', { className: 'mt-1 text-sm text-tertiary' }, "Project 'Atlas' and its 128 files will be deleted. This can't be undone."),
+        h('div', { className: 'mt-8 grid grid-cols-2 gap-3' }, h(C.Button, { variant: 'secondary', size: 'lg' }, 'Cancel'), h(C.Button, { variant: 'primary', color: 'error', size: 'lg' }, 'Delete')))))));
+</script>
+</body>
+</html>

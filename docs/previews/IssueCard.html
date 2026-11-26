@@ -1,0 +1,36 @@
+<!-- @dsCard group="Back office" height=880 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  var Demo = function () {
+    var s = React.useState('Nothing opened yet.'), log = s[0], setLog = s[1];
+    return h('div', { className: 'flex w-[1052px] flex-col gap-8' },
+      h('div', { className: 'grid grid-cols-3 items-start gap-4' },
+        h(C.IssueCard, { type: 'bug', reference: 'CMP-147', title: 'Refund email shows the wrong currency', priority: 'highest', parent: 'Billing revamp',
+          labels: [{ label: 'Billing', color: 'brand' }, { label: 'Customer reported', color: 'warning' }], dueDate: '24 Nov', isOverdue: true,
+          commentCount: 4, attachmentCount: 1, estimate: 3, assignee: { name: 'Ravi Menon' }, onPress: function () { setLog('Opened CMP-147'); } }),
+        h(C.IssueCard, { type: 'story', reference: 'CMP-138', title: 'Role editor for workspace admins', priority: 'medium', status: { label: 'In progress', color: 'brand' },
+          dueDate: '28 Nov', subtasks: { done: 2, total: 5 }, commentCount: 1, estimate: 8, assignee: { name: 'Dana Whitfield' }, href: '#CMP-138' },
+          h(C.ProgressBar, { value: 40 })),
+        h(C.IssueCard, { type: 'task', reference: 'CMP-151', title: 'Write the import guide', priority: 'low' }),
+        h(C.IssueCard, { type: 'epic', reference: 'CMP-120', title: 'Billing revamp', status: { label: 'Done', color: 'success' }, subtasks: { done: 12, total: 12 }, assignee: { name: 'Lea Okafor' } }),
+        h(C.IssueCard, { size: 'sm', type: 'subtask', reference: 'CMP-139', title: 'Add the permission matrix to the role editor', priority: 'high', parent: 'CMP-138 Role editor for workspace admins', estimate: '2d', assignee: { name: 'Mei Tanaka' } }),
+        h(C.IssueCard, { title: 'Follow up with Brightline about the split payment' })),
+      h('p', { 'data-testid': 'log', className: 'text-sm text-tertiary' }, log),
+      h(C.Board, { 'aria-label': 'Sprint board', onItemPress: function (item) { setLog('Opened ' + item.id); },
+        columns: [{ id: 'todo', title: 'To do' }, { id: 'doing', title: 'In progress' }, { id: 'done', title: 'Done' }],
+        renderItem: function (item) { return h(C.IssueCard, Object.assign({ variant: 'plain' }, item)); },
+        defaultItems: [
+          { id: 'CMP-142', columnId: 'todo', title: 'Add bulk actions to the invoice table', reference: 'CMP-142', type: 'story', priority: 'high', labels: [{ label: 'Invoices', color: 'brand' }], estimate: 5, assignee: { name: 'Lea Okafor' } },
+          { id: 'CMP-147', columnId: 'todo', title: 'Refund email shows the wrong currency', reference: 'CMP-147', type: 'bug', priority: 'highest', dueDate: '24 Nov', isOverdue: true, commentCount: 4, assignee: { name: 'Ravi Menon' } },
+          { id: 'CMP-140', columnId: 'doing', title: 'Speed up the customers list', reference: 'CMP-140', type: 'task', priority: 'medium', subtasks: { done: 1, total: 3 }, estimate: 3, assignee: { name: 'Mei Tanaka' } },
+          { id: 'CMP-131', columnId: 'done', title: 'Dark mode for charts', reference: 'CMP-131', type: 'task', priority: 'low', estimate: 2, assignee: { name: 'Lea Okafor' } }] }));
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

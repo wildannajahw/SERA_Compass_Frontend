@@ -1,0 +1,9 @@
+node_modules/
+dist/
+docs-dist/
+docs/.generated/
+tests/visual/.build/
+test-results/
+playwright-report/
+.tanstack/
+.claude/settings.local.json

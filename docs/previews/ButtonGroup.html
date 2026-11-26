@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.ButtonGroup, { defaultSelectedKeys: ['30d'], selectionMode: 'single' },
+    h(C.ButtonGroupItem, { id: '12m' }, '12 months'), h(C.ButtonGroupItem, { id: '30d' }, '30 days'),
+    h(C.ButtonGroupItem, { id: '7d' }, '7 days'), h(C.ButtonGroupItem, { id: '24h' }, '24 hours')));
+</script>
+</body>
+</html>

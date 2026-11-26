@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6 pb-56"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(C.Popover, { defaultOpen: true, title: 'Share this report', trigger: h(C.Button, { variant: 'secondary', iconLeading: I.Share2 }, 'Share') },
+    h('div', { className: 'mt-3 flex flex-col gap-3' }, h(C.Input, { 'aria-label': 'Email', placeholder: 'name@company.com', size: 'sm' }), h(C.Button, { size: 'sm' }, 'Send invite'))));
+</script>
+</body>
+</html>

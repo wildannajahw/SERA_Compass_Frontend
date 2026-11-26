@@ -1,0 +1,32 @@
+<!-- @dsCard group="Forms" height=620 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, h = React.createElement;
+  var Demo = function () {
+    var s = React.useState('Nothing saved yet.'), log = s[0], setLog = s[1];
+    var saved = function (name) { return function (v) { setLog('Saved ' + name + ': ' + JSON.stringify(v)); }; };
+    // A save that takes a moment, and fails when the value contains "fail".
+    var slow = function (v) { return new Promise(function (ok, no) { setTimeout(function () { if (/fail/.test(v)) no(new Error('The server refused that name.')); else { setLog('Saved team: ' + JSON.stringify(v)); ok(); } }, 400); }); };
+    return h('div', { className: 'flex w-[1052px] flex-col gap-6' },
+      h('div', { className: 'grid grid-cols-2 items-start gap-x-10 gap-y-8' },
+        h('div', { className: 'flex flex-col gap-6' },
+          h(C.InlineEdit, { label: 'Title', isLabelHidden: true, size: 'lg', isRequired: true, defaultValue: 'Refund email shows the wrong currency', onChange: saved('title') }),
+          h(C.InlineEdit, { label: 'Description', isMultiline: true, defaultValue: 'Refunds issued in EUR are emailed with a USD amount.\nSeen on three Brightline invoices this week.', hint: 'Ctrl or Cmd + Enter saves.', onChange: saved('description') }),
+          h(C.InlineEdit, { label: 'Notes', isMultiline: true, onChange: saved('notes') })),
+        h('div', { className: 'flex flex-col gap-6' },
+          h(C.InlineEdit, { label: 'Story points', size: 'sm', defaultValue: '3', validate: function (v) { return /^\d*$/.test(v) ? null : 'Enter a whole number.'; }, onChange: saved('points') }),
+          h(C.InlineEdit, { label: 'Team', size: 'sm', defaultValue: 'Billing', onChange: slow }),
+          h(C.InlineEdit, { label: 'Owner', size: 'sm', isActionsHidden: true, defaultValue: 'Ravi Menon', onChange: saved('owner') }),
+          h(C.InlineEdit, { label: 'Created by', size: 'sm', isReadOnly: true, defaultValue: 'Dana Whitfield' }),
+          h(C.InlineEdit, { label: 'Sprint', size: 'sm', isDisabled: true, defaultValue: 'Sprint 24' }),
+          h(C.InlineEdit, { label: 'Reviewer', size: 'sm', isEditing: true, defaultValue: 'Lea Okafor', hint: 'The person who approves the change.', onEditingChange: function () {} }))),
+      h('p', { 'data-testid': 'log', className: 'text-sm text-tertiary' }, log));
+  };
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

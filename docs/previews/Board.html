@@ -1,0 +1,46 @@
+<!-- @dsCard group="Back office" height=1010 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  var columns = [
+    { id: 'todo', title: 'To do' },
+    { id: 'doing', title: 'In progress', limit: 2 },
+    { id: 'review', title: 'In review' },
+    { id: 'done', title: 'Done' }];
+  var due = function (text) { return h('span', { className: 'flex items-center gap-1' }, h(I.Calendar, { className: 'size-3.5', 'aria-hidden': true }), text); };
+  var items = [
+    { id: 'CMP-142', columnId: 'todo', title: 'Add bulk actions to the invoice table', reference: 'CMP-142', labels: [{ label: 'Feature', color: 'brand' }], assignee: { name: 'Lea Okafor' }, meta: due('2 Dec') },
+    { id: 'CMP-147', columnId: 'todo', title: 'Refund email shows the wrong currency', reference: 'CMP-147', labels: [{ label: 'Bug', color: 'error' }, { label: 'Billing' }], assignee: { name: 'Ravi Menon' } },
+    { id: 'CMP-151', columnId: 'todo', title: 'Write the import guide', reference: 'CMP-151', description: 'Cover the column matching step and the most common file problems.' },
+    { id: 'CMP-138', columnId: 'doing', title: 'Role editor for workspace admins', reference: 'CMP-138', labels: [{ label: 'Feature', color: 'brand' }], assignee: { name: 'Dana Whitfield' }, meta: due('28 Nov') },
+    { id: 'CMP-140', columnId: 'doing', title: 'Speed up the customers list', reference: 'CMP-140', labels: [{ label: 'Improvement', color: 'success' }], assignee: { name: 'Mei Tanaka' } },
+    { id: 'CMP-144', columnId: 'doing', title: 'Audit log export', reference: 'CMP-144', labels: [{ label: 'Feature', color: 'brand' }], assignee: { name: 'Tomás Reyes' } },
+    { id: 'CMP-131', columnId: 'done', title: 'Dark mode for charts', reference: 'CMP-131', labels: [{ label: 'Improvement', color: 'success' }], assignee: { name: 'Lea Okafor' } }];
+
+  var Demo = function () {
+    var s = React.useState('Nothing moved yet.'), log = s[0], setLog = s[1];
+    return h('div', { className: 'flex flex-col gap-3' },
+      h(C.Board, { 'aria-label': 'Sprint board', columns: columns, defaultItems: items, maxColumnHeight: 420,
+        onItemPress: function (item) { setLog('Opened ' + item.id); },
+        onAddItemPress: function (id) { setLog('Add item to ' + id); },
+        onItemMove: function (m) { setLog('Moved ' + m.itemIds.join(', ') + ' from ' + m.fromColumnId + ' to ' + m.toColumnId + ' at ' + m.index + ' (after ' + (m.previousItemId || 'nothing') + ', before ' + (m.nextItemId || 'nothing') + ')'); } }),
+      h('p', { 'data-testid': 'log', className: 'text-sm text-tertiary' }, log));
+  };
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex w-[1052px] flex-col gap-10' },
+    h(Demo),
+    h('div', { className: 'grid grid-cols-[auto_1fr] items-start gap-10' },
+      h(C.Board, { 'aria-label': 'Orders, read only', size: 'sm', isReadOnly: true,
+        columns: [{ id: 'new', title: 'New' }, { id: 'packed', title: 'Packed' }],
+        defaultItems: [
+          { id: 'o1', columnId: 'new', title: 'Order 10482', description: '3 items · Brightline Ltd' },
+          { id: 'o2', columnId: 'new', title: 'Order 10483', description: '1 item · Atlas Studio' },
+          { id: 'o3', columnId: 'packed', title: 'Order 10479', description: '12 items · Northwind' }] }),
+      h(C.Board, { 'aria-label': 'Loading board', size: 'sm', isLoading: true, columns: [] }))));
+</script>
+</body>
+</html>

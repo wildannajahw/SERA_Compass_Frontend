@@ -1,0 +1,12 @@
+<!-- @dsCard group="Display" height=140 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex flex-wrap items-center gap-10' }, h(C.CompassLogo, { className: 'h-6' }), h(C.CompassLogo, { className: 'h-8' }), h(C.CompassLogoMinimal, { className: 'size-8' })));
+</script>
+</body>
+</html>

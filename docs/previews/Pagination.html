@@ -1,0 +1,17 @@
+<!-- @dsCard group="Navigation" height=420 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-col gap-4 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.PaginationPageDefault, { page: 2, total: 10 }),
+    h(C.PaginationPageMinimalCenter, { page: 2, total: 10 }),
+    h(C.PaginationCardMinimal, { page: 2, total: 10, align: 'left' }),
+    h(C.PaginationButtonGroup, { page: 2, total: 10, align: 'left' }),
+    h('div', { className: 'flex items-center gap-8' }, h(C.PaginationDot, { page: 2, total: 5 }), h(C.PaginationDot, { page: 2, total: 5, isFramed: true, isBrand: true }), h(C.PaginationLine, { page: 2, total: 5 }))));
+</script>
+</body>
+</html>

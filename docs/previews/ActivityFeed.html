@@ -1,0 +1,24 @@
+<!-- @dsCard group="Display" height=560 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'grid w-[920px] grid-cols-[1fr_320px] gap-10' },
+    h(C.ActivityFeed, { items: [
+      { id: '1', group: 'Today', actor: { name: 'Lea Okafor' }, action: 'commented on', target: 'INV-1046', timestamp: '12 min ago', dateTime: '2026-11-25T09:48:00Z', isUnread: true,
+        content: h(C.ActivityComment, null, 'Brightline asked to split this into two payments. I’ll send a revised invoice tomorrow.') },
+      { id: '2', group: 'Today', actor: { name: 'Ravi Menon' }, action: 'changed the status of', target: 'INV-1046', timestamp: '1 hour ago',
+        content: h('span', { className: 'flex items-center gap-2' }, h(C.BadgeWithDot, { variant: 'modern', color: 'warning', size: 'sm' }, 'Due'), h(I.ArrowRight, { className: 'size-4 text-fg-quaternary' }), h(C.BadgeWithDot, { variant: 'modern', color: 'error', size: 'sm' }, 'Overdue')) },
+      { id: '3', group: 'Yesterday', icon: I.Upload, action: 'Import finished:', target: '1,248 contacts added', timestamp: 'Yesterday, 16:20' },
+      { id: '4', group: 'Yesterday', actor: { name: 'Dana Whitfield' }, action: 'invited', target: 'mei@company.com', timestamp: 'Yesterday, 10:02' }] }),
+    h('div', { className: 'flex flex-col gap-6' },
+      h(C.ActivityFeed, { size: 'sm', variant: 'list', items: [
+        { id: 'a', actor: { name: 'Tomás Reyes' }, action: 'uploaded', target: 'Q4-forecast.xlsx', timestamp: '3 min ago' },
+        { id: 'b', actor: { name: 'Mei Tanaka' }, action: 'archived', target: 'Atlas redesign', timestamp: '2 hours ago' }] }),
+      h(C.ActivityFeed, { size: 'sm', isLoading: true, items: [] }))));
+</script>
+</body>
+</html>

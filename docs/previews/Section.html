@@ -1,0 +1,16 @@
+<!-- @dsCard group="Navigation" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex w-[760px] flex-col gap-6' },
+    h(C.SectionHeader, { title: 'Team members', description: 'People who can see and edit projects in this workspace.', badge: h(C.Badge, { size: 'sm', color: 'gray' }, '12'),
+      actions: h(React.Fragment, null, h(C.Button, { variant: 'secondary' }, 'Export'), h(C.Button, { iconLeading: I.Plus }, 'Invite people')) }),
+    h('div', { className: 'h-16 rounded-lg bg-secondary' }),
+    h(C.SectionFooter, { description: 'Unsaved changes', leading: h(C.Button, { variant: 'tertiary', color: 'error' }, 'Delete project') }, h(C.Button, { variant: 'secondary' }, 'Cancel'), h(C.Button, null, 'Save changes'))));
+</script>
+</body>
+</html>

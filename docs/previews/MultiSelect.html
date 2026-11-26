@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(function () { var s = React.useState(new Set(['design', 'product']));
+    return h('div', { className: 'w-80' }, h(C.MultiSelect, { label: 'Teams', placeholder: 'Select teams', selectedKeys: s[0], onSelectionChange: s[1],
+      items: [{ id: 'design', label: 'Design', supportingText: '8 people' }, { id: 'product', label: 'Product', supportingText: '5 people' }, { id: 'eng', label: 'Engineering', supportingText: '21 people' }] },
+      function (item) { return h(C.MultiSelect.Item, { id: item.id, supportingText: item.supportingText, selectionIndicator: 'checkbox', selectionIndicatorAlign: 'left' }, item.label); })); }));
+</script>
+</body>
+</html>

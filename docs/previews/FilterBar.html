@@ -1,0 +1,17 @@
+<!-- @dsCard group="Display" height=200 width=1100 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-full' }, h(C.FilterBar, {
+    views: [{ id: 'all', label: 'All', count: 248 }, { id: 'unpaid', label: 'Unpaid', count: 31 }, { id: 'overdue', label: 'Overdue', count: 4 }],
+    defaultSelectedView: 'unpaid', searchPlaceholder: 'Search invoices',
+    filters: [{ id: 'status', label: 'Status', value: 'Due, Overdue' }, { id: 'date', label: 'Issued', value: 'Last 30 days' }, { id: 'owner', label: 'Owner', value: 'Ravi Menon' }],
+    onRemoveFilter: function () {}, onClearAll: function () {}, resultCount: '31 invoices',
+    actions: h(React.Fragment, null, h(C.Button, { variant: 'secondary', iconLeading: I.ListFilter }, 'Filters'), h(C.Button, { variant: 'secondary', iconLeading: I.Download }, 'Export')) })));
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Navigation" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-col gap-4 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+    h(C.Breadcrumbs, { homeHref: '#', items: [{ label: 'Projects', href: '#' }, { label: 'Atlas redesign', href: '#' }, { label: 'Settings' }] }),
+    h(C.Breadcrumbs, { divider: 'slash', size: 'sm', items: [{ label: 'Billing', href: '#' }, { label: 'Invoices', href: '#' }, { label: 'INV-1048' }] }),
+    h(C.Breadcrumbs, { items: [{ label: 'Workspace', href: '#' }, { label: 'Projects', href: '#' }, { label: 'Atlas', href: '#' }, { label: 'Reports', href: '#' }, { label: 'Q4 summary', href: '#' }, { label: 'Export' }] })));
+</script>
+</body>
+</html>

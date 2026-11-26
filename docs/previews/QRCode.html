@@ -1,0 +1,13 @@
+<!-- @dsCard group="Display" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'flex items-center gap-8' }, h(C.QRCode, { value: 'https://app.company.com/join/ws_7f3a91', size: 'md' }), h(C.QRCode, { value: 'otpauth://totp/Compass:dana@company.com?secret=JBSWY3DPEHPK3PXP', size: 'lg' }),
+    h('div', { className: 'max-w-56 text-sm text-tertiary' }, 'Scan with your authenticator app, or enter the code ', h('span', { className: 'font-mono text-primary' }, 'JBSW Y3DP EHPK 3PXP'), '.')));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"></head>
+<body>
+<div id="root" class="flex flex-wrap items-center gap-3 p-6"></div>
+<script>
+  var C = window.Compass, I = window.CompassIcons, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'w-80' }, h(C.Select.ComboBox, { label: 'Assign to', placeholder: 'Search people',
+    items: [{ id: 'dw', label: 'Dana Whitfield', supportingText: '@dana' }, { id: 'rm', label: 'Ravi Menon', supportingText: '@ravi' }, { id: 'lo', label: 'Lea Okafor', supportingText: '@lea' }] },
+    function (item) { return h(C.Select.Item, { id: item.id, supportingText: item.supportingText }, item.label); })));
+</script>
+</body>
+</html>
