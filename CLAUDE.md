@@ -6,8 +6,7 @@ Compass is an issue tracker (a Jira-style app: boards, issues, comments). It is 
 
 - `npm ci` — install (once)
 - `npm run dev` — the app at http://localhost:5173. Use this to review app changes.
-- `npm run docs` — component docs site at http://localhost:4173/docs/ (playground with prop controls, code, props table, examples). Use this to review component changes.
-- `npm run preview` — simple gallery of every component preview at http://localhost:4173
+- `npm run docs` — component docs site at http://localhost:4173 (playground with prop controls, code, props table, examples). Use this to review component changes.
 - `npm run typecheck` / `npm run lint` (both cover all of `src/`)
 - `npm run build` — builds the app into `dist/`.
 - `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:behavior` — component behavior tests
@@ -17,7 +16,7 @@ Compass is an issue tracker (a Jira-style app: boards, issues, comments). It is 
 
 Everything imports through `@/…`, which is `src/`.
 
-- `src/routes/` — pages, as TanStack Router file routes. `__root.tsx` is the shell. `src/routeTree.gen.ts` is generated: never edit it.
+- `src/routes/` — pages, as TanStack Router file routes. `__root.tsx` holds what every page shares; `_app.tsx` is the signed-in shell (sidebar, session check) and `login.tsx` is sign-in. `src/routeTree.gen.ts` is generated: never edit it.
 - `src/features/` — building blocks of screens (for example `issue-detail.tsx`).
 - `src/api/db.ts` — a stand-in server (in memory, saved to localStorage). `src/api/queries.ts` — the TanStack Query options and mutation hooks. Screens use the hooks, never `db.ts` state directly.
 - `src/components/ui/` — the Compass components. `index.ts` lists everything that can be imported; the app imports from `@/components/ui`.
@@ -27,7 +26,7 @@ Everything imports through `@/…`, which is `src/`.
   - `templates` — page templates with sample data.
 - `src/styles/` — global styles: `index.css` (the app's one stylesheet), `compass-variables.css` and `compass-theme.css` (the theme), `tokens.json` (the source of truth for the theme). The theme's token structure is still based on Untitled UI React's theme (MIT): keep `LICENSE-untitled-ui.txt` while that is true.
 - `src/fonts/`, `src/hooks/`, `src/utils/` — fonts, shared hooks, and helpers such as `cx`.
-- `docs/` — the component page: `registry.tsx` (pages and starting props), `content/<Name>.md` (guidance), `previews/<Name>.html` (one example page per component, also used by the tests and the gallery), `foundations.tsx`, `app.tsx`, `playground.tsx`.
+- `docs/` — the component page: `registry.tsx` (pages and starting props), `content/<Name>.md` (guidance), `previews/<Name>.html` (one example page per component, also used by the tests), `foundations.tsx`, `app.tsx`, `playground.tsx`.
 - `tests/visual/` — `interactions.spec.ts` (behavior tests), `components.spec.ts` and `__screenshots__/` (screenshot tests).
 - `scripts/` — builds and serves the component page and the test previews. `eslint-rules/` — the color rule.
 - `index.html`, `vite.config.ts` — the app's entry page and build config.
@@ -43,6 +42,7 @@ Everything imports through `@/…`, which is `src/`.
 
 ## Rules for components
 
+- Sizes in rem: Tailwind's spacing and text classes (`p-3`, `w-70`, `text-sm`), not `px` values or inline pixel widths. Between 1024px and 1679px wide the app shrinks its root font size (`src/styles/index.css`) so laptops keep the large-screen layout, and only rem sizes shrink with it. Borders, rings and hairlines stay in px.
 - Semantic color classes only (`bg-primary`, `text-tertiary`, `border-secondary`, `bg-error-50`), in the app too. The `compass/no-raw-colors` ESLint rule blocks Tailwind's palette, hex colors and `palette-*`.
 - Build new components on React Aria Components where it fits; use `focusRing` for focus; status needs an icon and a word, never color alone.
 - Prop conventions: `variant` = look, `color` = meaning, `size` sm/md/lg, `is*` booleans, `iconLeading`/`iconTrailing`, `label` + `hint` + `errorMessage`, `x` / `defaultX` / `onXChange`. Write JSDoc on every prop: the docs read it.

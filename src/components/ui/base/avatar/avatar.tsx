@@ -45,6 +45,12 @@ export interface AvatarProps {
     count?: number;
     /** One or two letters to show when there is no picture. */
     initials?: string;
+    /**
+     * Gives the initials a soft background color instead of grey, picked from `alt` (or `initials` when there is no `alt`).
+     * The same name always gets the same color, so a person looks the same everywhere.
+     * @default false
+     */
+    isColorful?: boolean;
     /** Icon to show when there is neither a picture nor initials. */
     placeholderIcon?: FC<{ className?: string }>;
     /** Any content to show when there is no picture, initials or `placeholderIcon`. */
@@ -94,6 +100,23 @@ const GLYPH: Record<AvatarSize, string> = {
     "2xl": "size-8",
 };
 
+/** Backgrounds for `isColorful` initials, each with a text color from the same family. */
+const INITIALS_COLORS = [
+    "bg-brand-100 text-brand-700",
+    "bg-accent-100 text-accent-700",
+    "bg-success-100 text-success-700",
+    "bg-warning-100 text-warning-700",
+    "bg-neutral-200 text-neutral-700",
+    "bg-brand-50 text-brand-800",
+];
+
+/** Picks a color for a name: the same text always gives the same color. */
+const colorFor = (text: string) => {
+    let hash = 0;
+    for (const char of text) hash = (hash * 19 + char.charCodeAt(0)) >>> 0;
+    return INITIALS_COLORS[hash % INITIALS_COLORS.length];
+};
+
 /** A light edge at the top and bottom of a photo, so it reads as slightly raised. */
 const PHOTO_SHEEN =
     "before:absolute before:inset-0 before:rounded-[inherit] before:border before:border-white/32 before:mask-[linear-gradient(to_bottom,black_0%,transparent_25%,transparent_75%,black_100%)]";
@@ -112,6 +135,7 @@ export const Avatar = ({
     isVerified,
     count,
     initials,
+    isColorful = false,
     placeholderIcon: FallbackIcon,
     placeholder,
     isFocusable = false,
@@ -120,11 +144,13 @@ export const Avatar = ({
     const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
     const hasPhoto = Boolean(src) && src !== brokenSrc;
 
+    const tint = !hasPhoto && initials && isColorful ? colorFor(alt || initials) : null;
+
     let face: ReactNode;
     if (hasPhoto && src) {
         face = <img data-avatar-img src={src} alt={alt} onError={() => setBrokenSrc(src)} className="size-full object-cover" />;
     } else if (initials) {
-        face = <span className={cx("font-semibold text-quaternary", LETTERS[size])}>{initials}</span>;
+        face = <span className={cx("font-semibold", tint ? null : "text-quaternary", LETTERS[size])}>{initials}</span>;
     } else if (FallbackIcon) {
         face = <FallbackIcon className={cx("text-fg-quaternary", GLYPH[size])} />;
     } else {
@@ -157,7 +183,8 @@ export const Avatar = ({
         >
             <div
                 className={cx(
-                    "relative inline-flex size-full shrink-0 items-center justify-center overflow-hidden rounded-md bg-tertiary",
+                    "relative inline-flex size-full shrink-0 items-center justify-center overflow-hidden rounded-md",
+                    tint ?? "bg-tertiary",
                     "outline-[0.5px] -outline-offset-[0.5px] outline-black/16",
                     shape,
                     hasPhoto && size !== "xs" && PHOTO_SHEEN,

@@ -258,7 +258,7 @@ export const BadgeWithFlag = <T extends BadgeTypes>(props: BadgeWithFlagProps<T>
             <span
                 role="img"
                 aria-label={`${flag} flag`}
-                className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tertiary text-[22px] leading-none select-none"
+                className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tertiary text-[1.375rem] leading-none select-none"
             >
                 {flagEmoji(flag)}
             </span>

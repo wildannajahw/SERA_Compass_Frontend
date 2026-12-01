@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from "react";
 import { useId } from "react";
+import { useRemScale } from "@/hooks/use-rem-scale";
 import {
     Area,
     AreaChart,
@@ -76,7 +77,7 @@ interface CartesianProps {
     xKey: string;
     /** The fields of `data` to draw, each with a label and an optional `role` (chart-1 … chart-8). Colours follow the palette order by default. */
     series: ChartSeries[];
-    /** Height of the chart in px. Default 240. */
+    /** Height of the chart in px. Default 240. On a laptop it shrinks with the rest of the app. */
     height?: number;
     /** Turns a number into the text shown on the y-axis and in the tooltip. */
     valueFormatter?: (value: number) => string;
@@ -85,8 +86,9 @@ interface CartesianProps {
 }
 
 /** The sized box every chart lives in. Recharts measures it and fills it. */
+// `height` is in pixels at full size; it is set in rem so it shrinks with the text when the app is scaled down on a laptop.
 const ChartFrame = ({ height, className, chart, children }: { height: number; className?: string; chart: ReactElement; children?: ReactNode }) => (
-    <div className={cx("w-full", className)} style={{ height }}>
+    <div className={cx("w-full", className)} style={{ height: `${height / 16}rem` }}>
         <ResponsiveContainer initialDimension={{ width: 1, height: 1 }}>{chart}</ResponsiveContainer>
         {children}
     </div>
@@ -218,7 +220,7 @@ export const ChartDonut = ({
     data: { name: string; value: number; role?: ChartRole }[];
     /** `donut` (default) is a ring with room for a total in the middle; `pie` is a full circle. */
     variant?: "donut" | "pie";
-    /** Height of the chart in px. Default 220. */
+    /** Height of the chart in px. Default 220. On a laptop it shrinks with the rest of the app. */
     height?: number;
     /** Small text in the middle of the ring, for example "Total". */
     centerLabel?: ReactNode;
@@ -273,7 +275,7 @@ export interface ChartRadarProps {
     angleKey: string;
     /** The fields to draw, each with a label and an optional role. Up to three reads well. */
     series: ChartSeries[];
-    /** Height of the chart in px. Default 300. */
+    /** Height of the chart in px. Default 300. On a laptop it shrinks with the rest of the app. */
     height?: number;
     /** Turns a number into the text shown in the tooltip. */
     valueFormatter?: (value: number) => string;
@@ -314,7 +316,7 @@ export const ChartRadar = ({ data, angleKey, series, height = 300, valueFormatte
 export interface ChartGaugeProps {
     /** One ring per item, outermost first: { name, value, max?, role? }. `max` defaults to 100. */
     data: { name: string; value: number; max?: number; role?: ChartRole }[];
-    /** Height of the chart in px. Default 220. */
+    /** Height of the chart in px. Default 220. On a laptop it shrinks with the rest of the app. */
     height?: number;
     /** Small text in the middle, for example "Active users". */
     centerLabel?: ReactNode;
@@ -336,6 +338,8 @@ export const ChartGauge = ({ data, height = 220, centerLabel, centerValue, value
     }));
     // Recharts draws rings from the inside out, so the first goal goes last to end up outermost.
     const insideOut = goals.slice().reverse();
+    // The chart's height on screen, which shrinks when the app is scaled down on a laptop.
+    const size = height * useRemScale();
 
     return (
         <ChartFrame
@@ -343,7 +347,7 @@ export const ChartGauge = ({ data, height = 220, centerLabel, centerValue, value
             className={cx("relative", className)}
             chart={
                 // The rings fill a square on the left as wide as the chart is tall; the list sits to its right.
-                <RadialBarChart data={insideOut} cx={height / 2} innerRadius="48%" outerRadius="100%" startAngle={90} endAngle={-270} barSize={10}>
+                <RadialBarChart data={insideOut} cx={size / 2} innerRadius="48%" outerRadius="100%" startAngle={90} endAngle={-270} barSize={10}>
                     <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
                     <RadialBar dataKey="pct" isAnimationActive={false} cornerRadius={99} background={{ className: "fill-bg-tertiary" }} fill="currentColor">
                         {insideOut.map((goal) => (
@@ -354,11 +358,11 @@ export const ChartGauge = ({ data, height = 220, centerLabel, centerValue, value
             }
         >
             {centerValue != null && (
-                <div className="pointer-events-none absolute top-0 left-0 flex flex-col items-center justify-center" style={{ width: height, height }}>
+                <div className="pointer-events-none absolute top-0 left-0 flex flex-col items-center justify-center" style={{ width: size, height: size }}>
                     <CenterText label={centerLabel} value={centerValue} valueClassName="text-lg" />
                 </div>
             )}
-            <ul className="absolute top-1/2 flex -translate-y-1/2 flex-col gap-2" style={{ left: height + 24 }}>
+            <ul className="absolute top-1/2 flex -translate-y-1/2 flex-col gap-2" style={{ left: `calc(${size}px + 1.5rem)` }}>
                 {goals.map((goal) => (
                     <li key={goal.name} className="flex items-center gap-2 text-sm">
                         <span aria-hidden className={cx("size-2 rounded-full bg-current", goal.className)} />

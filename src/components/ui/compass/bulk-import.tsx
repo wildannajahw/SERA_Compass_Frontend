@@ -443,7 +443,7 @@ export const BulkImport = ({ fields, onImport, onCancel, onDone, noun = { singul
                             >
                                 Import the rest now, or fix the file and upload it again. The report lists every problem with its row number.
                             </Alert>
-                            <div className="overflow-auto rounded-xl ring-1 ring-secondary" style={{ maxHeight: 320 }}>
+                            <div className="max-h-80 overflow-auto rounded-xl ring-1 ring-secondary">
                                 <table className="w-full border-separate border-spacing-0">
                                     <caption className="sr-only">Problems found in the file</caption>
                                     <thead>

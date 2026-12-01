@@ -31,4 +31,4 @@ const IssueModal = () => {
     );
 };
 
-export const Route = createFileRoute("/projects/$projectKey/board/$issueKey")({ component: IssueModal });
+export const Route = createFileRoute("/_app/projects/$projectKey/board/$issueKey")({ component: IssueModal });

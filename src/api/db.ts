@@ -44,9 +44,6 @@ export const STATUSES: { id: IssueStatus; title: string }[] = [
     { id: "done", title: "Done" },
 ];
 
-/** The person using the app. Comes from the session once there is sign-in. */
-export const CURRENT_USER_ID = "dana";
-
 const users: User[] = [
     { id: "dana", name: "Dana Whitfield", email: "dana@company.com" },
     { id: "ravi", name: "Ravi Menon", email: "ravi@company.com" },
@@ -54,6 +51,12 @@ const users: User[] = [
     { id: "mei", name: "Mei Tanaka", email: "mei@company.com" },
     { id: "tomas", name: "Tomás Reyes", email: "tomas@company.com" },
 ];
+
+/** Every sample person signs in with this password. A stand-in: a real server never sends passwords to the browser. */
+export const DEMO_PASSWORD = "compass-demo";
+
+/** The sample person the "Sign in as" shortcut on the sign-in page uses. */
+export const DEMO_USER = users[0];
 
 const projects: Project[] = [{ key: "CMP", name: "Compass app" }];
 
@@ -104,8 +107,49 @@ export const byRank = (a: Issue, b: Issue) => (a.rank < b.rank ? -1 : a.rank > b
 /** A rank between two neighbours in a column; either side can be missing at the ends. */
 export const rankBetween = (previous: Issue | undefined, next: Issue | undefined) => generateKeyBetween(previous?.rank ?? null, next?.rank ?? null);
 
+// The signed-in person's id, kept like the issues so a refresh stays signed in.
+const SESSION = "compass.session.v1";
+// "Remember me" keeps it in localStorage; otherwise it is in sessionStorage and ends when the browser closes.
+const readSession = (): string | null => {
+    try {
+        return localStorage.getItem(SESSION) ?? sessionStorage.getItem(SESSION);
+    } catch {
+        return null;
+    }
+};
+const writeSession = (userId: string | null, remember = false) => {
+    try {
+        localStorage.removeItem(SESSION);
+        sessionStorage.removeItem(SESSION);
+        if (userId) (remember ? localStorage : sessionStorage).setItem(SESSION, userId);
+    } catch {
+        // Without storage the session lasts until the page is closed.
+    }
+};
+let sessionUserId = readSession();
+
+export class SignInError extends Error {}
+
 export const api = {
+    /** The signed-in person, or `null` when nobody is signed in. */
+    getSession: () => delay(users.find((u) => u.id === sessionUserId) ?? null),
+    signIn: async ({ email, password, remember = false }: { email: string; password: string; remember?: boolean }) => {
+        const user = users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
+        if (!user || password !== DEMO_PASSWORD) {
+            await delay(null, 400);
+            throw new SignInError("Email or password is incorrect");
+        }
+        sessionUserId = user.id;
+        writeSession(user.id, remember);
+        return delay(user, 400);
+    },
+    signOut: async () => {
+        sessionUserId = null;
+        writeSession(null);
+        return delay(null);
+    },
     listUsers: () => delay(users),
+    listProjects: () => delay(projects),
     getProject: async (key: string) => {
         const project = projects.find((p) => p.key === key);
         if (!project) throw new Error(`There is no project "${key}".`);

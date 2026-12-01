@@ -5,9 +5,9 @@ import { Search } from "@/components/ui/icons";
 import { z } from "zod";
 import { Alert, Board, Button, Input, IssueCard, PageHeader, UserPicker, toast } from "@/components/ui";
 import type { BoardItem, BoardMove } from "@/components/ui";
-import { CURRENT_USER_ID, STATUSES, rankBetween } from "@/api/db";
+import { STATUSES, rankBetween } from "@/api/db";
 import type { Issue, IssueStatus } from "@/api/db";
-import { issuesQuery, projectQuery, useUpdateIssue, usersQuery } from "@/api/queries";
+import { issuesQuery, projectQuery, useCurrentUser, useUpdateIssue, usersQuery } from "@/api/queries";
 
 // The board's filters live in the URL, so a filtered board can be bookmarked and shared.
 const search = z.object({
@@ -29,6 +29,11 @@ const BoardPage = () => {
     const { data: issues } = useSuspenseQuery(issuesQuery(projectKey));
     const { data: users } = useSuspenseQuery(usersQuery);
     const { update } = useUpdateIssue(projectKey);
+    const currentUser = useCurrentUser();
+    const assigneeOf = (id: string | null) => {
+        const user = users.find((u) => u.id === id);
+        return user && { name: user.name, isColorful: true };
+    };
 
     const text = q.trim().toLowerCase();
     const cards: Card[] = issues
@@ -49,7 +54,8 @@ const BoardPage = () => {
 
     return (
         <>
-            <PageHeader title={project.name} description="Drag an issue to change its status or priority order." breadcrumbs={[{ label: "Projects" }, { label: project.name }, { label: "Board" }]} />
+            {/* Where the board sits (project, then Board) is in the shell's top bar. */}
+            <PageHeader title={project.name} description="Drag an issue to change its status or priority order." />
             <div className="flex flex-wrap items-end gap-3">
                 <div className="w-64">
                     <Input aria-label="Search issues" placeholder="Search issues" icon={Search} size="sm" value={q} onChange={(value) => setSearch({ q: value || undefined })} />
@@ -61,7 +67,7 @@ const BoardPage = () => {
                         size="sm"
                         placeholder="Anyone"
                         users={users.map((u) => ({ id: u.id, name: u.name, description: u.email }))}
-                        currentUserId={CURRENT_USER_ID}
+                        currentUserId={currentUser.id}
                         value={assignee ? [assignee] : []}
                         onChange={([id]) => setSearch({ assignee: id })}
                     />
@@ -88,7 +94,7 @@ const BoardPage = () => {
                         priority={issue.priority}
                         labels={issue.labels.map((label) => ({ label }))}
                         estimate={issue.points ?? undefined}
-                        assignee={users.find((u) => u.id === issue.assigneeId)}
+                        assignee={assigneeOf(issue.assigneeId)}
                     />
                 )}
             />
@@ -107,7 +113,7 @@ const BoardError = ({ error }: ErrorComponentProps) => {
     );
 };
 
-export const Route = createFileRoute("/projects/$projectKey/board")({
+export const Route = createFileRoute("/_app/projects/$projectKey/board")({
     validateSearch: search,
     // Start every request the page needs before it renders; hovering a link to the board preloads them too.
     loader: ({ context: { queryClient }, params: { projectKey } }) =>

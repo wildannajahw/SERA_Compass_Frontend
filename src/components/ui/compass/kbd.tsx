@@ -7,7 +7,7 @@ export interface KbdProps extends HTMLAttributes<HTMLElement> {
     size?: "sm" | "md" | "lg";
 }
 
-const SIZE = { sm: "h-4.5 min-w-4.5 px-1 text-[11px]", md: "h-5 min-w-5 px-1 text-xs", lg: "h-6 min-w-6 px-1.5 text-sm" };
+const SIZE = { sm: "h-4.5 min-w-4.5 px-1 text-[0.6875rem]", md: "h-5 min-w-5 px-1 text-xs", lg: "h-6 min-w-6 px-1.5 text-sm" };
 
 /** One keyboard key, e.g. <Kbd>Esc</Kbd>. For shortcuts with modifiers use KbdShortcut. */
 export const Kbd = ({ size = "md", className, ...props }: KbdProps) => (

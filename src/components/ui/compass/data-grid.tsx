@@ -8,6 +8,7 @@ import { Button as AriaButton } from "react-aria-components";
 import { Button } from "@/components/ui/base/buttons/button";
 import { Checkbox } from "@/components/ui/base/checkbox/checkbox";
 import { Dropdown } from "@/components/ui/base/dropdown/dropdown";
+import { useRemScale } from "@/hooks/use-rem-scale";
 import { cx } from "@/utils/cx";
 
 export type DataGridPin = "left" | "right";
@@ -26,7 +27,7 @@ export interface DataGridColumn<T> {
     cell?: (row: T) => ReactNode;
     /** The raw value, used for the default cell text and as the starting value when editing. Default `row[id]`. */
     getValue?: (row: T) => unknown;
-    /** Starting width in pixels. Default 160. Columns that were not resized share any spare width. */
+    /** Starting width in pixels. Default 160. Columns that were not resized share any spare width. On a laptop it shrinks with the rest of the app. */
     width?: number;
     /** Narrowest the column can be resized to. Default 72. */
     minWidth?: number;
@@ -83,7 +84,7 @@ export interface DataGridProps<T> {
     getRowId?: (row: T) => string;
     /** Row density: `sm` 40px rows, `md` (default) 52px rows. */
     size?: "sm" | "md";
-    /** A fixed height (e.g. 480 or "60vh"). The header stays in place, the body scrolls, and only the rows in view are rendered, so long lists stay fast. */
+    /** A fixed height (e.g. 480 or "60vh"; a number is pixels and shrinks with the app on a laptop). The header stays in place, the body scrolls, and only the rows in view are rendered, so long lists stay fast. */
     height?: number | string;
     /** Ids of hidden columns (controlled). */
     hiddenColumns?: string[];
@@ -97,7 +98,7 @@ export interface DataGridProps<T> {
     defaultPinnedColumns?: DataGridPinnedColumns;
     /** Called with the new pinned columns when a column is pinned or unpinned. */
     onPinnedColumnsChange?: (pinned: DataGridPinnedColumns) => void;
-    /** Widths in pixels by column id (controlled). Save these to remember a person's layout. */
+    /** Widths in pixels by column id (controlled). Save these to remember a person's layout. They are full-size pixels: on a laptop the columns are drawn smaller, but the saved numbers stay the same. */
     columnWidths?: Record<string, number>;
     /** Widths on first render (uncontrolled). */
     defaultColumnWidths?: Record<string, number>;
@@ -195,8 +196,11 @@ export const DataGrid = <T extends object>({
     className,
 }: DataGridProps<T>) => {
     const sm = size === "sm";
-    const rowHeight = sm ? 40 : 52;
-    const headerHeight = sm ? 36 : 44;
+    // Sizes below are in pixels at full size. On a laptop the app draws everything smaller (src/styles/index.css),
+    // so they are multiplied by the current scale to shrink with the text. Saved column widths stay in full-size pixels.
+    const scale = useRemScale();
+    const rowHeight = Math.round((sm ? 40 : 52) * scale);
+    const headerHeight = Math.round((sm ? 36 : 44) * scale);
     const isVirtualized = height !== undefined;
 
     /* ---------- state ---------- */
@@ -250,9 +254,9 @@ export const DataGrid = <T extends object>({
         const middle = visible.filter((c) => !pinOf(c));
 
         const out: LaidOutColumn<T>[] = [];
-        if (hasSelection) out.push({ id: UTIL_SELECT, width: sm ? 40 : 48, pin: "left", offset: 0, x: 0 });
-        if (hasExpander) out.push({ id: UTIL_EXPAND, width: sm ? 36 : 44, pin: "left", offset: 0, x: 0 });
-        const base = (c: DataGridColumn<T>) => clamp(widths[c.id] ?? c.width ?? DEFAULT_WIDTH, c.minWidth ?? DEFAULT_MIN, c.maxWidth ?? DEFAULT_MAX);
+        if (hasSelection) out.push({ id: UTIL_SELECT, width: Math.round((sm ? 40 : 48) * scale), pin: "left", offset: 0, x: 0 });
+        if (hasExpander) out.push({ id: UTIL_EXPAND, width: Math.round((sm ? 36 : 44) * scale), pin: "left", offset: 0, x: 0 });
+        const base = (c: DataGridColumn<T>) => Math.round(clamp(widths[c.id] ?? c.width ?? DEFAULT_WIDTH, c.minWidth ?? DEFAULT_MIN, c.maxWidth ?? DEFAULT_MAX) * scale);
         for (const c of left) out.push({ id: c.id, column: c, width: base(c), pin: "left", offset: 0, x: 0 });
         for (const c of middle) out.push({ id: c.id, column: c, width: base(c), offset: 0, x: 0 });
         for (const c of right) out.push({ id: c.id, column: c, width: base(c), pin: "right", offset: 0, x: 0 });
@@ -292,7 +296,7 @@ export const DataGrid = <T extends object>({
             c.isPinEdge = i === rights.length - 1;
         });
         return { cols: out, total: x, leftWidth, rightWidth: offset };
-    }, [columns, hidden, pinned, widths, viewport.width, hasSelection, hasExpander, sm]);
+    }, [columns, hidden, pinned, widths, viewport.width, hasSelection, hasExpander, sm, scale]);
 
     const { cols } = layout;
     const colCount = cols.length;
@@ -404,8 +408,9 @@ export const DataGrid = <T extends object>({
         onSortChange?.({ column: column.id, direction: next });
     };
 
+    /** `width` is on screen; it is saved in full-size pixels. */
     const resize = (column: DataGridColumn<T>, width: number) => {
-        const next = Math.round(clamp(width, column.minWidth ?? DEFAULT_MIN, column.maxWidth ?? DEFAULT_MAX));
+        const next = Math.round(clamp(width / scale, column.minWidth ?? DEFAULT_MIN, column.maxWidth ?? DEFAULT_MAX));
         if (widths[column.id] !== next) setWidths({ ...widths, [column.id]: next });
     };
 
@@ -461,7 +466,7 @@ export const DataGrid = <T extends object>({
         if (r === -1 && col?.column) {
             if (e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight") && col.column.allowsResizing !== false) {
                 const step = (e.key === "ArrowRight" ? 16 : -16) * (col.pin === "right" ? -1 : 1);
-                resize(col.column, col.width + step);
+                resize(col.column, col.width + step * scale);
                 return done();
             }
             if (e.altKey && e.key === "ArrowDown") {
@@ -663,7 +668,7 @@ export const DataGrid = <T extends object>({
                         role="separator"
                         aria-orientation="vertical"
                         aria-label={`Resize ${column.header} column`}
-                        aria-valuenow={Math.round(col.width)}
+                        aria-valuenow={Math.round(col.width / scale)}
                         aria-valuemin={column.minWidth ?? DEFAULT_MIN}
                         aria-valuemax={column.maxWidth ?? DEFAULT_MAX}
                         onPointerDown={(e) => onResizeStart(e, col)}
@@ -803,7 +808,7 @@ export const DataGrid = <T extends object>({
                 onKeyDown={onKeyDown}
                 onScroll={isVirtualized ? (e) => setScrollTop(e.currentTarget.scrollTop) : undefined}
                 className="overflow-auto"
-                style={isVirtualized ? { height } : undefined}
+                style={isVirtualized ? { height: typeof height === "number" ? Math.round(height * scale) : height } : undefined}
             >
                 <div role="rowgroup" className={cx("z-3 min-w-full", isVirtualized && "sticky top-0")} style={{ width: layout.total }}>
                     <div role="row" aria-rowindex={1} className="flex min-w-full border-b border-secondary bg-secondary" style={{ width: layout.total, height: headerHeight }}>

@@ -58,7 +58,6 @@ writeFileSync(
 @import "../../../src/styles/compass-theme.css";
 @source "../../../src";
 @source "../../../docs/previews";
-@source "../../../scripts/gallery.html";
 @layer base { body { @apply bg-primary text-primary font-body; } }
 `,
 );

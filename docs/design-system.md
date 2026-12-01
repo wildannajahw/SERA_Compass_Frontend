@@ -94,9 +94,8 @@ To add a page: add `docs/previews/<Name>.html` and `docs/content/<Name>.md`, the
 | `npm run typecheck` | TypeScript, strict. |
 | `npm run lint` | ESLint with the Compass color rule, over all of `src/`. |
 | `npm run test:lint-rule` | Unit tests for the color rule. |
-| `npm run docs` | Builds and opens the component docs at http://localhost:4173/docs/: a page per component with a live playground (a control for each prop), the code, a props table, guidance and examples. |
+| `npm run docs` | Builds and opens the component docs at http://localhost:4173: a page per component with a live playground (a control for each prop), the code, a props table, guidance and examples. |
 | `npm run build:docs` | Builds the docs as a static site in `docs-dist/`, ready to host anywhere. |
-| `npm run preview` | Opens a gallery of every component at http://localhost:4173 for trying them by hand: search, light and dark, previous and next, and a "Tested" tick per component (kept in your browser). |
 | `npm run test:visual` | Renders every component in light and dark mode and compares screenshots, then runs the behavior tests. |
 | `npm run test:behavior` | Only the behavior tests (`tests/visual/interactions.spec.ts`): keyboard, editing, pinning, virtualization, import. |
 | `npm run test:visual:update` | Accepts the current rendering as the new baseline. |

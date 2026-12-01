@@ -25,7 +25,7 @@ type Store = {
 };
 
 const measures = {
-    md: { box: "h-10", icon: "size-5", leadIn: "text-[10px]", name: "text-sm" },
+    md: { box: "h-10", icon: "size-5", leadIn: "text-[0.625rem]", name: "text-sm" },
     lg: { box: "h-12 px-4", icon: "size-6", leadIn: "text-xs", name: "text-md" },
 };
 

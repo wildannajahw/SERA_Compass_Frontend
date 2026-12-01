@@ -38,6 +38,8 @@ export interface IssueCardAssignee {
     avatarUrl?: string;
     /** Shown when there is no photo. Defaults to the first letters of the name. */
     initials?: string;
+    /** Gives the initials a soft background color picked from the name, like `Avatar`'s `isColorful`. */
+    isColorful?: boolean;
 }
 
 export interface IssueCardProps {
@@ -219,7 +221,7 @@ export const IssueCard = ({
                             )}
                             {assignee && (
                                 <span className="flex" title={assignee.name}>
-                                    <Avatar size="xs" src={assignee.avatarUrl} alt={assignee.name} initials={assignee.initials ?? initialsOf(assignee.name)} />
+                                    <Avatar size="xs" src={assignee.avatarUrl} alt={assignee.name} initials={assignee.initials ?? initialsOf(assignee.name)} isColorful={assignee.isColorful} />
                                     <span className="sr-only">Assigned to {assignee.name}</span>
                                 </span>
                             )}

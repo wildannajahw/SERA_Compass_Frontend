@@ -93,7 +93,7 @@ export interface CalendarViewProps {
     dayStartHour?: number;
     /** The hour the timeline ends at, 1 to 24. Default 24. */
     dayEndHour?: number;
-    /** How tall the timeline is, in pixels, before it scrolls. Default 480, which shows ten hours. */
+    /** How tall the timeline is, in pixels, before it scrolls. Default 480, which shows ten hours. On a laptop it shrinks with the rest of the app. */
     timelineHeight?: number;
     /** The hour at the top of the timeline when it first appears, and after the view changes. Default 8. */
     initialHour?: number;
@@ -194,7 +194,11 @@ const layOut = (items: Placed[]) => {
     return result;
 };
 
-const HOUR_HEIGHT = 48;
+/** One hour of the timeline: 48px at full size. In rem, so it shrinks with the text when the app is scaled down on a laptop. */
+const HOUR_REM = 3;
+const hoursTall = (n: number) => `${n * HOUR_REM}rem`;
+/** The root font size as a share of 16px: below 1 when the app is scaled down on a laptop (src/styles/index.css). */
+const remScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
 /** Below this width the calendar switches to its compact layout: dots in the month, one day at a time in the week. */
 const COMPACT_WIDTH = 640;
 /** How many guest pictures the details panel shows before "+3". */
@@ -256,7 +260,7 @@ export const CalendarView = ({
     useEffect(() => {
         const element = root.current;
         if (!element || typeof ResizeObserver === "undefined") return;
-        const observer = new ResizeObserver(([entry]) => setIsCompact(entry.contentRect.width < COMPACT_WIDTH));
+        const observer = new ResizeObserver(([entry]) => setIsCompact(entry.contentRect.width < COMPACT_WIDTH * remScale()));
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
@@ -264,7 +268,7 @@ export const CalendarView = ({
     // Start the timeline at the working day rather than at midnight. Runs again when the view changes, since that mounts a new timeline.
     useEffect(() => {
         // A little above the hour, so its label is not cut off at the top edge.
-        if (scroller.current) scroller.current.scrollTop = Math.max(0, (initialHour - dayStartHour) * HOUR_HEIGHT - 12);
+        if (scroller.current) scroller.current.scrollTop = Math.max(0, ((initialHour - dayStartHour) * HOUR_REM * 16 - 12) * remScale());
     }, [view, isCompact, initialHour, dayStartHour]);
 
     const format = useMemo(
@@ -607,7 +611,7 @@ export const CalendarView = ({
 
     const timeline = (
         // The scrolling part. It can take focus so the keyboard can scroll it even on a day with no events.
-        <div ref={scroller} role="group" aria-label="Timeline" tabIndex={0} style={{ maxHeight: timelineHeight }} className={cx("min-w-0 flex-1 overflow-y-auto", focusRing, "focus-visible:-outline-offset-2")}>
+        <div ref={scroller} role="group" aria-label="Timeline" tabIndex={0} style={{ maxHeight: `${timelineHeight / 16}rem` }} className={cx("min-w-0 flex-1 overflow-y-auto", focusRing, "focus-visible:-outline-offset-2")}>
             {/* The days and all-day events stay in place while the hours scroll under them. */}
             <div className="sticky top-0 z-10 bg-primary">
             {(view === "week" || isCompact) && dayStrip(showsOneDay)}
@@ -630,7 +634,7 @@ export const CalendarView = ({
             <div className={cx("relative grid", columns)}>
                 <div aria-hidden="true" className="flex flex-col">
                     {Array.from({ length: hours }, (_, i) => (
-                        <span key={i} style={{ height: HOUR_HEIGHT }} className="-translate-y-2 px-2 text-right text-xs text-quaternary tabular-nums first:invisible">
+                        <span key={i} style={{ height: hoursTall(1) }} className="-translate-y-2 px-2 text-right text-xs text-quaternary tabular-nums first:invisible">
                             {format.hour.format(new Date(2000, 0, 1, dayStartHour + i))}
                         </span>
                     ))}
@@ -643,7 +647,7 @@ export const CalendarView = ({
                         <ul
                             key={key(day)}
                             aria-label={`Events, ${format.full.format(day)}`}
-                            style={{ height: hours * HOUR_HEIGHT, backgroundSize: `100% ${HOUR_HEIGHT}px` }}
+                            style={{ height: hoursTall(hours), backgroundSize: `100% ${hoursTall(1)}` }}
                             className="relative min-w-0 border-l border-secondary bg-[linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)]"
                         >
                             {layOut(timed).map(({ item, lane, lanes }) => {
@@ -652,7 +656,7 @@ export const CalendarView = ({
                                 // Under 45 minutes there is room for one line only.
                                 const isShort = bottom - top < 0.75;
                                 return (
-                                    <li key={item.event.id} className="absolute p-px" style={{ top: top * HOUR_HEIGHT, height: Math.max(bottom - top, 0.5) * HOUR_HEIGHT, left: `${(lane / lanes) * 100}%`, width: `${100 / lanes}%` }}>
+                                    <li key={item.event.id} className="absolute p-px" style={{ top: hoursTall(top), height: hoursTall(Math.max(bottom - top, 0.5)), left: `${(lane / lanes) * 100}%`, width: `${100 / lanes}%` }}>
                                         <button
                                             type="button"
                                             aria-label={eventLabel(item)}
@@ -676,7 +680,7 @@ export const CalendarView = ({
                     );
                 })}
                 {showsNow && (
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 flex items-center" style={{ top: nowOffset * HOUR_HEIGHT, transform: "translateY(-50%)" }}>
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 flex items-center" style={{ top: hoursTall(nowOffset), transform: "translateY(-50%)" }}>
                         <span className="w-16 shrink-0 bg-primary pr-2 text-right text-xs font-semibold whitespace-nowrap text-brand-secondary tabular-nums">{format.time.format(now)}</span>
                         <span className="-ml-1 size-2 shrink-0 rounded-full bg-fg-brand-primary" />
                         <span className="h-px flex-1 bg-fg-brand-primary" />
@@ -805,7 +809,7 @@ export const CalendarView = ({
                 month
             ) : (
                 <>
-                    <div className="flex" style={{ maxHeight: timelineHeight }}>
+                    <div className="flex" style={{ maxHeight: `${timelineHeight / 16}rem` }}>
                         {timeline}
                         {view === "day" && !isCompact && details}
                     </div>

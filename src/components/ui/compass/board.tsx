@@ -348,8 +348,9 @@ export const Board = <T extends BoardItem = BoardItem>({
         );
     }
 
+    // relative: absolutely placed parts of cards (screen-reader text) must be clipped by this scroll box, not widen the page.
     return (
-        <section aria-label={ariaLabel} data-readonly={isReadOnly || undefined} className={cx("flex items-start gap-4 overflow-x-auto pb-1", className)}>
+        <section aria-label={ariaLabel} data-readonly={isReadOnly || undefined} className={cx("relative flex items-start gap-4 overflow-x-auto pb-1", className)}>
             {columns.map((column) => (
                 <Column
                     key={column.id}

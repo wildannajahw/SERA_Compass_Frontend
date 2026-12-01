@@ -108,6 +108,8 @@ export { Tooltip, TooltipTrigger } from "./base/tooltip/tooltip";
 export { Accordion } from "./compass/accordion";
 export { ActivityFeed, ActivityComment } from "./compass/activity-feed";
 export { Alert } from "./compass/alert";
+export { AppLayout } from "./compass/app-layout";
+export type { AppLayoutAction, AppLayoutProps, AppLayoutSection } from "./compass/app-layout";
 export { Board } from "./compass/board";
 export type { BoardAssignee, BoardColumn, BoardItem, BoardLabel, BoardMove, BoardProps } from "./compass/board";
 export { Breadcrumbs } from "./compass/breadcrumbs";

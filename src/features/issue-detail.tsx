@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Pencil, X } from "@/components/ui/icons";
 import { Badge, Button, ButtonUtility, InlineEdit, RichTextEditor, Select, UserPicker, toast } from "@/components/ui";
-import { CURRENT_USER_ID, STATUSES } from "@/api/db";
+import { STATUSES } from "@/api/db";
 import type { Issue, IssuePatch, IssuePriority, IssueStatus, User } from "@/api/db";
-import { useUpdateIssue } from "@/api/queries";
+import { useCurrentUser, useUpdateIssue } from "@/api/queries";
 
 const TYPES: Record<Issue["type"], string> = { task: "Task", bug: "Bug", story: "Story", epic: "Epic", subtask: "Subtask" };
 const PRIORITIES: { id: IssuePriority; label: string }[] = [
@@ -16,6 +16,7 @@ const PRIORITIES: { id: IssuePriority; label: string }[] = [
 
 /** One issue, editable in place. Used in the modal over the board; it can sit on a page of its own just as well. */
 export const IssueDetail = ({ issue, users, onClose }: { issue: Issue; users: User[]; onClose?: () => void }) => {
+    const currentUser = useCurrentUser();
     const { update } = useUpdateIssue(issue.projectKey);
     // null while the description is only being read; the working copy while it is being edited.
     const [draft, setDraft] = useState<string | null>(null);
@@ -83,7 +84,7 @@ export const IssueDetail = ({ issue, users, onClose }: { issue: Issue; users: Us
                     <Select label="Priority" size="sm" items={PRIORITIES} selectedKey={issue.priority} onSelectionChange={(key) => key && save({ priority: key as IssuePriority })}>
                         {(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}
                     </Select>
-                    <UserPicker label="Assignee" size="sm" users={people} currentUserId={CURRENT_USER_ID} value={issue.assigneeId ? [issue.assigneeId] : []} onChange={([id]) => save({ assigneeId: id ?? null })} />
+                    <UserPicker label="Assignee" size="sm" users={people} currentUserId={currentUser.id} value={issue.assigneeId ? [issue.assigneeId] : []} onChange={([id]) => save({ assigneeId: id ?? null })} />
                     <div className="-mx-2">
                         <InlineEdit
                             label="Story points"

@@ -10,3 +10,17 @@
         @apply bg-primary font-body text-primary;
     }
 }
+
+/* ─── Smaller laptop screens ───
+   Below a 1680px wide window everything is drawn smaller, so a laptop keeps the large screen's layout
+   (all four board columns, the whole sidebar). Every Compass size is in rem (Tailwind's spacing and text
+   steps), so shrinking the root font size shrinks text, padding, gaps, icons and widths together.
+   The scale stops at 1280px (76.2%, 12.19px), where text would get too small to read, and is off below
+   1024px, where the layout switches to its phone form. 100vw / 105 is 16px × width ÷ 1680.
+   Media queries in rem still mean the browser's 16px, so breakpoints don't move. Sizes written in px
+   (borders, a few radii) stay as they are. */
+@media (min-width: 1024px) and (max-width: 1679.98px) {
+    html {
+        font-size: max(12.19px, calc(100vw / 105));
+    }
+}

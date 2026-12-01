@@ -62,9 +62,9 @@ export interface RichTextEditorProps {
     isToolbarHidden?: boolean;
     /** The text size: `md` (default) or `sm` for comments and side panels. */
     size?: "sm" | "md";
-    /** The shortest the writing area can be, in pixels. Default 120. */
+    /** The shortest the writing area can be, in pixels. Default 120. On a laptop it shrinks with the rest of the app. */
     minHeight?: number;
-    /** The tallest the writing area can grow, in pixels, before it scrolls. Without it the editor grows with its content. */
+    /** The tallest the writing area can grow, in pixels, before it scrolls. Without it the editor grows with its content. On a laptop it shrinks with the rest of the app. */
     maxHeight?: number;
     /** Help text under the editor. */
     hint?: ReactNode;
@@ -431,7 +431,8 @@ export const RichTextEditor = ({
                         // When only showing content, drop the empty last line the editor keeps after a list so there is somewhere to click.
                         isReadOnly ? "[&>p:last-child:has(>br.ProseMirror-trailingBreak:only-child)]:hidden" : size === "sm" ? "px-3 py-2.5" : "px-3.5 py-3",
                     ),
-                    style: isReadOnly ? "" : `min-height:${minHeight}px`,
+                    // In rem (minHeight is pixels at full size), so it shrinks with the text when the app is scaled down on a laptop.
+                    style: isReadOnly ? "" : `min-height:${minHeight / 16}rem`,
                 },
             },
         });
@@ -482,7 +483,7 @@ export const RichTextEditor = ({
                 )}
             >
                 {!isToolbarHidden && editor && <EditorToolbar editor={editor} tools={tools} hasMentions={hasMentions} isDisabled={isDisabled} />}
-                <EditorContent editor={editor} className="overflow-y-auto" style={{ minHeight, maxHeight }} />
+                <EditorContent editor={editor} className="overflow-y-auto" style={{ minHeight: `${minHeight / 16}rem`, maxHeight: maxHeight === undefined ? undefined : `${maxHeight / 16}rem` }} />
             </div>
             {listOpen &&
                 asking?.rect &&

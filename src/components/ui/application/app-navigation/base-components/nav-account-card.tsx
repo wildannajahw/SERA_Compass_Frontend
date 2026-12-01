@@ -67,6 +67,7 @@ const AccountOption = ({ account, isSelected }: { account: NavAccountType; isSel
 export const NavAccountMenu = ({
     className,
     selectedAccountId = "dana",
+    onSignOut,
     ...dialogProps
 }: AriaDialogProps & {
     /** Extra classes for the dialog that holds the menu. */
@@ -75,6 +76,8 @@ export const NavAccountMenu = ({
     accounts?: NavAccountType[];
     /** `id` of the account in use. Its row is highlighted and its radio button is filled. */
     selectedAccountId?: string;
+    /** Called when "Sign out" is pressed. */
+    onSignOut?: () => void;
 }) => {
     const focus = useFocusManager();
 
@@ -112,7 +115,7 @@ export const NavAccountMenu = ({
                 </div>
 
                 <div className="pt-1 pb-1.5">
-                    <MenuAction icon={LogOut} label="Sign out" shortcut="⌥⇧Q" />
+                    <MenuAction icon={LogOut} label="Sign out" shortcut="⌥⇧Q" onClick={onSignOut} />
                 </div>
             </div>
         </AriaDialog>
@@ -129,6 +132,7 @@ export const NavAccountCard = ({
     selectedAccountId = "ravi",
     items = SAMPLE_ACCOUNTS,
     avatarRounded,
+    onSignOut,
 }: {
     /** Side of the card the account menu opens on. Default: `right bottom` from the `lg` breakpoint up, `top right` below it. */
     popoverPlacement?: AriaPlacement;
@@ -138,6 +142,8 @@ export const NavAccountCard = ({
     items?: NavAccountType[];
     /** Shape of the avatar: a circle, or a rounded square when `false`. */
     avatarRounded?: boolean;
+    /** Called when "Sign out" is pressed in the account menu. */
+    onSignOut?: () => void;
 }) => {
     const cardRef = useRef<HTMLDivElement>(null);
     const isWide = useBreakpoint("lg");
@@ -170,7 +176,7 @@ export const NavAccountCard = ({
                         cx("origin-(--trigger-anchor-point) will-change-transform", isEntering && POPOVER_ENTER, isExiting && POPOVER_EXIT)
                     }
                 >
-                    <NavAccountMenu accounts={items} selectedAccountId={selectedAccountId} />
+                    <NavAccountMenu accounts={items} selectedAccountId={selectedAccountId} onSignOut={onSignOut} />
                 </AriaPopover>
             </AriaDialogTrigger>
         </div>

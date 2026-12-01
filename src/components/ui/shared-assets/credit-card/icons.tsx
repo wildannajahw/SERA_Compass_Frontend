@@ -25,5 +25,5 @@ interface CardNetworkMarkProps {
 
 /** The word "Card" in small capitals, shown where a network logo would go. */
 export const CardNetworkMark = ({ tone = "light", className }: CardNetworkMarkProps) => (
-    <span className={cx("text-[10px] font-bold tracking-wide uppercase", tone === "dark" ? "text-neutral-700" : "text-white", className)}>Card</span>
+    <span className={cx("text-[0.625rem] font-bold tracking-wide uppercase", tone === "dark" ? "text-neutral-700" : "text-white", className)}>Card</span>
 );

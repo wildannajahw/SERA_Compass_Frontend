@@ -5,6 +5,7 @@ import { Search } from "@/components/ui/icons";
 import { cx } from "@/utils/cx";
 import { MobileNavigationHeader } from "../base-components/mobile-header";
 import { NavAccountCard } from "../base-components/nav-account-card";
+import type { NavAccountType } from "../base-components/nav-account-card";
 import { NavItemBase } from "../base-components/nav-item";
 import { NavList } from "../base-components/nav-list";
 import type { NavItemType } from "../config";
@@ -20,6 +21,10 @@ interface SidebarNavigationProps {
     featureCard?: ReactNode;
     /** Shows the account card at the bottom. On by default. */
     isAccountCardVisible?: boolean;
+    /** The signed-in person, shown in the account card. Without it the card shows sample data. */
+    account?: NavAccountType;
+    /** Called when "Sign out" is pressed in the account card's menu. */
+    onSignOut?: () => void;
     /** Removes the line on the right edge of the sidebar. */
     isBorderHidden?: boolean;
     /** Extra classes for the sidebar panel. */
@@ -35,6 +40,8 @@ export const SidebarNavigationSimple = ({
     footerItems = [],
     featureCard,
     isAccountCardVisible = true,
+    account,
+    onSignOut,
     isBorderHidden = false,
     className,
 }: SidebarNavigationProps) => {
@@ -71,7 +78,7 @@ export const SidebarNavigationSimple = ({
 
                 {featureCard}
 
-                {isAccountCardVisible && <NavAccountCard />}
+                {isAccountCardVisible && (account ? <NavAccountCard items={[account]} selectedAccountId={account.id} onSignOut={onSignOut} /> : <NavAccountCard onSignOut={onSignOut} />)}
             </div>
         </aside>
     );

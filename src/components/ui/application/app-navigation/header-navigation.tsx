@@ -68,7 +68,7 @@ const BuiltInActions = ({ activeUrl }: { activeUrl?: string }) => (
             <NavButton href="/settings-01" icon={Settings} label="Settings" tooltipPlacement="bottom" current={activeUrl === "/settings-01"} />
             <div className="relative">
                 <NavButton href="/notifications-01" icon={Bell} label="Notifications" tooltipPlacement="bottom" current={activeUrl === "/notifications-01"} />
-                <span className="absolute -top-0.25 -right-0.25 flex size-3.5 items-center justify-center rounded-full bg-fg-error-primary text-[10px] font-bold text-white">
+                <span className="absolute -top-0.25 -right-0.25 flex size-3.5 items-center justify-center rounded-full bg-fg-error-primary text-[0.625rem] font-bold text-white">
                     2
                 </span>
             </div>
