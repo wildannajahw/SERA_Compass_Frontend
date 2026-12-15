@@ -1,12 +1,13 @@
-import type { ComponentType, ReactElement, ReactNode, RefAttributes, SVGProps } from "react";
+import type { ComponentType, ReactElement, ReactNode, RefAttributes } from "react";
 import type { ButtonProps as AriaButtonProps, LinkProps as AriaLinkProps } from "react-aria-components";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import { cx } from "@/utils/cx";
+import type { SocialMarkProps } from "./social-logos";
 import { AppleLogo, DribbleLogo, FacebookLogo, FigmaLogo, FigmaLogoOutlined, GoogleLogo, TwitterLogo } from "./social-logos";
 
 type Provider = "google" | "facebook" | "apple" | "twitter" | "figma" | "dribble";
 type Surface = "gray" | "black" | "facebook" | "dribble";
-type LogoComponent = ComponentType<SVGProps<SVGSVGElement> & { colorful?: boolean }>;
+type LogoComponent = ComponentType<SocialMarkProps>;
 
 /** A filled surface: white text, a clear ring and a faint highlight along the top edge. */
 const filled =
@@ -33,7 +34,7 @@ export const styles = {
         },
         black: { root: cx("bg-black", filled), icon: "" },
         // eslint-disable-next-line compass/no-raw-colors -- Facebook's own brand color, fixed by its guidelines
-        facebook: { root: cx("bg-[#1877F2] hover:bg-[#0C63D4]", filled), icon: "" },
+        facebook: { root: cx("bg-[#0866FF] hover:bg-[#0757D9]", filled), icon: "" },
         // eslint-disable-next-line compass/no-raw-colors -- Dribbble's own brand color, fixed by its guidelines
         dribble: { root: cx("bg-[#EA4C89] hover:bg-[#E62872]", filled), icon: "" },
     } satisfies Record<Surface, { root: string; icon: string }>,
@@ -52,7 +53,7 @@ const providers: Record<
     apple: { logo: AppleLogo, brandSurface: "black", fullColorIn: [], brandTint: "text-white", colorTint: "text-alpha-black" },
     twitter: { logo: TwitterLogo, brandSurface: "black", fullColorIn: [], brandTint: "text-white", colorTint: "text-alpha-black" },
     figma: { logo: FigmaLogo, grayLogo: FigmaLogoOutlined, brandSurface: "black", fullColorIn: ["brand", "color"] },
-    dribble: { logo: DribbleLogo, brandSurface: "dribble", fullColorIn: ["color"] },
+    dribble: { logo: DribbleLogo, brandSurface: "dribble", fullColorIn: [], brandTint: "text-white", colorTint: "text-alpha-black" },
 };
 
 interface CommonProps {

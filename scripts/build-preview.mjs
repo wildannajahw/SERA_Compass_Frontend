@@ -44,7 +44,7 @@ await build({
   globalName: "Compass",
   jsx: "automatic",
   tsconfig: join(root, "tsconfig.json"),
-  loader: { ".png": "dataurl" },
+  loader: { ".png": "dataurl", ".svg": "dataurl" },
   plugins: [globals({ react: "React", "react-dom": "ReactDOM", "@/components/ui/icons": "CompassIcons" })],
   outfile: join(out, "compass.js"),
 });

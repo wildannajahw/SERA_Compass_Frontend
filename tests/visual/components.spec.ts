@@ -11,8 +11,11 @@ const previews = readdirSync(dir)
   .map((f) => {
     const first = readFileSync(join(dir, f), "utf8").split("\n", 1)[0];
     const num = (key: string, fallback: number) => Number(first.match(new RegExp(`${key}=(\\d+)`))?.[1] ?? fallback);
-    return { name: f.replace(/\.html$/, ""), width: num("width", 720), height: num("height", 300) };
-  });
+    // `external` marks a card another company's script draws, so what it shows depends on reaching
+    // that company rather than on our code. Screenshotting it would compare the network, not the UI.
+    return { name: f.replace(/\.html$/, ""), width: num("width", 720), height: num("height", 300), external: /\bexternal\b/.test(first) };
+  })
+  .filter((p) => !p.external);
 
 for (const { name, width, height } of previews) {
   for (const theme of ["light", "dark"] as const) {

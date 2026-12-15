@@ -126,7 +126,7 @@ Commit the PNGs in `tests/visual/__screenshots__/`. CI then fails any pull reque
 
 Behavior tests live in `tests/visual/interactions.spec.ts` and use the same preview pages. They don't depend on fonts, so they run anywhere: `CHROME_PATH=/usr/bin/google-chrome npm run test:behavior`.
 
-To add a component to the visual tests, add `docs/previews/<Name>.html` (copy an existing one; the first line sets the card's width and height).
+To add a component to the visual tests, add `docs/previews/<Name>.html` (copy an existing one; the first line sets the card's width and height). Add `external` to that first line for a card another company's script draws, such as `AppleSignInButton`: the component page still shows it, but it is left out of the screenshot tests, because what it renders depends on reaching that company rather than on our code.
 
 ## Using it outside this project
 
