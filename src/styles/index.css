@@ -11,6 +11,12 @@
     }
 }
 
+/* The dotted canvas a component sits on in its playground, on the component pages (/components). */
+.docs-canvas {
+    background-image: radial-gradient(var(--color-border-secondary) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
 /* ─── Smaller laptop screens ───
    Below a 1680px wide window everything is drawn smaller, so a laptop keeps the large screen's layout
    (all four board columns, the whole sidebar). Every Compass size is in rem (Tailwind's spacing and text

@@ -1,8 +1,6 @@
 import type { ComponentType, ReactNode, Ref } from "react";
 import {
     Button as StepButton,
-    type DateFieldProps,
-    type DateValue,
     Group,
     Input as NativeInput,
     type InputProps as NativeInputProps,
@@ -136,7 +134,7 @@ export const InputNumberBase = ({
     );
 };
 
-interface InputProps extends InputNumberBaseProps, Pick<DateFieldProps<DateValue>, "granularity"> {
+interface InputProps extends InputNumberBaseProps {
     /** Text of the label above the input. */
     label?: string;
     /** Help text under the input. */

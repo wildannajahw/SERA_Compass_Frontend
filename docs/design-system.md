@@ -1,6 +1,6 @@
 # Compass design system
 
-The components, Tailwind CSS v4 theme and design tokens that the Compass app is built from. They are part of the app's own source: components in `src/components/ui/`, global styles in `src/styles/`. This page covers how to use and test them; `README.md` covers the app. The live reference is the docs site: `npm run docs`.
+The components, Tailwind CSS v4 theme and design tokens that the Compass app is built from. They are part of the app's own source: components in `src/components/ui/`, global styles in `src/styles/`. This page covers how to use and test them; `README.md` covers the app. The live reference is the app's own component pages: `npm run dev`, then http://localhost:5173/components.
 
 ## Use it in the app
 
@@ -78,14 +78,28 @@ To remember a person's layout, save `columnWidths`, `pinnedColumns` and `hiddenC
 
 ## Component docs
 
-`npm run docs` opens a docs site for the whole system. Each component page has:
+The component pages are part of the app: run `npm run dev` and open http://localhost:5173/components. They need no session, so the components can be shown to anyone the app is deployed to, and "Components" at the foot of the app's sidebar opens them. Each component page has:
 
 - a **playground**: the live component with a control for every prop that can be set from a form. Lists such as `items`, `rows` or `columns` are edited as JSON; function and element props are set in code and listed in the table;
 - the **code** for the props you've set, ready to copy;
 - a **props table** read from the TypeScript source (names, types, defaults and the JSDoc descriptions);
 - **how to use it** (from `docs/content/<Name>.md`) and the **examples** (the same files the visual tests use).
 
-To add a page: add `docs/previews/<Name>.html` and `docs/content/<Name>.md`, then an entry in `docs/registry.tsx` with the component, where its props are declared, and its starting props.
+To add a page: add `docs/previews/<Name>.html` and `docs/content/<Name>.md`, then an entry in `src/features/component-docs/registry.tsx` with the component, where its props are declared, and its starting props.
+
+### Addresses
+
+`/components` lists the foundations and every component, `/components/<name>` is one component and `/foundations/<name>` one foundation; `?q=` filters the list. The name is the id in kebab case, from `slug()` in `src/features/component-docs/paths.ts`, so `RichTextEditor` is at `/components/rich-text-editor`.
+
+The pages live in `src/features/component-docs/`: `registry.tsx` (which components have a page, and their starting props), `playground.tsx` (the prop controls and the code), `foundations.tsx` (the token pages), `pages.tsx` (index, component page, not found) and `shell.tsx` (the list on the left, search, breadcrumb and the light/dark switch). The routes are `src/routes/_docs.*`.
+
+### What they read
+
+`npm run docs:data` writes `src/features/component-docs/.generated/data.json`: the props of every component (read from the TypeScript source with `react-docgen-typescript`), the guidance in `docs/content/` and the examples in `docs/previews/`. `npm run dev`, `npm run build` and `npm run typecheck` run it first, so it is never stale; the file is generated, and not in git.
+
+### Hosting
+
+It is one client-rendered app, so a host asked for `/components/button` has no such file. `npm run build` writes `dist/404.html` and `dist/_redirects` after the build (`scripts/spa-fallback.mjs`), which covers GitHub Pages, S3, Netlify and Cloudflare Pages; on nginx or Apache, point unknown paths at `index.html` (`try_files $uri /index.html;`).
 
 ## Scripts
 
@@ -94,8 +108,7 @@ To add a page: add `docs/previews/<Name>.html` and `docs/content/<Name>.md`, the
 | `npm run typecheck` | TypeScript, strict. |
 | `npm run lint` | ESLint with the Compass color rule, over all of `src/`. |
 | `npm run test:lint-rule` | Unit tests for the color rule. |
-| `npm run docs` | Builds and opens the component docs at http://localhost:4173: a page per component with a live playground (a control for each prop), the code, a props table, guidance and examples. |
-| `npm run build:docs` | Builds the docs as a static site in `docs-dist/`, ready to host anywhere. |
+| `npm run docs:data` | Rereads the props, guidance and examples the component pages show. `dev`, `build` and `typecheck` run it first. |
 | `npm run test:visual` | Renders every component in light and dark mode and compares screenshots, then runs the behavior tests. |
 | `npm run test:behavior` | Only the behavior tests (`tests/visual/interactions.spec.ts`): keyboard, editing, pinning, virtualization, import. |
 | `npm run test:visual:update` | Accepts the current rendering as the new baseline. |

@@ -1,9 +1,10 @@
-// Tiny static server for the docs and the visual tests (no dependencies).
-//   /, /assets/…                → the docs site, from docs-dist/ (run npm run build:docs first)
+// Tiny static server for the visual tests (no dependencies).
 //   /preview/<Name>?theme=dark  → docs/previews/<Name>.html with the bundles injected
 //   /.build/…, /fonts/…         → static files (fonts are in src/fonts)
+// The component pages people read are routes of the app itself: run `npm run dev` and open
+// http://localhost:5173/components.
 import { createServer } from "node:http";
-import { readFileSync, existsSync, statSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,9 +37,5 @@ createServer((req, res) => {
     if (!file.startsWith(base) || !existsSync(file)) return send(404, "not found");
     return send(200, readFileSync(file), types[extname(file)] ?? "application/octet-stream");
   }
-  // Everything else is the docs site (npm run docs): static files from docs-dist/. Pages inside it are #hashes.
-  const dist = join(root, "docs-dist");
-  const file = normalize(join(dist, url.pathname === "/" ? "index.html" : url.pathname));
-  if (file.startsWith(dist) && existsSync(file) && statSync(file).isFile()) return send(200, readFileSync(file), types[extname(file)] ?? "application/octet-stream");
-  send(404, url.pathname === "/" ? "not found (run npm run build:docs first)" : "not found");
-}).listen(port, () => console.log(`Compass docs: http://localhost:${port}`));
+  send(404, "not found (this server only serves the test previews; the component pages are in the app, at /components)");
+}).listen(port, () => console.log(`Compass test previews: http://localhost:${port}/preview/Button`));

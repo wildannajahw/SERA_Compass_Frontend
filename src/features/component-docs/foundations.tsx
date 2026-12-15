@@ -2,7 +2,9 @@ import type { FC, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Check, Copy, Layers, LayoutGrid, MoveHorizontal, Palette, Play, Square, Type, Zap } from "@/components/ui/icons";
 import tokens from "@/styles/tokens.json";
-import { Button, cx } from "./ui";
+import { Button } from "@/components/ui";
+import { cx } from "@/utils/cx";
+import { pathFor } from "./paths";
 
 /* The foundations pages are drawn straight from src/styles/tokens.json, so they can't drift from the theme. */
 
@@ -539,14 +541,14 @@ export const FoundationPage = ({ foundation, theme }: { foundation: Foundation; 
             {foundation.render(theme)}
             <nav aria-label="More foundations" className="flex items-center justify-between gap-4 border-t border-secondary pt-6">
                 {previous ? (
-                    <Button href={`#${previous.id}`} variant="secondary" size="md">
+                    <Button href={pathFor(previous.id)} variant="secondary" size="md">
                         {previous.title}
                     </Button>
                 ) : (
                     <span />
                 )}
                 {next && (
-                    <Button href={`#${next.id}`} variant="secondary" size="md">
+                    <Button href={pathFor(next.id)} variant="secondary" size="md">
                         {next.title}
                     </Button>
                 )}

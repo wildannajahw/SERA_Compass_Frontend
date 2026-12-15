@@ -101,6 +101,7 @@ export {
     Search,
     Settings,
     Share2,
+    Shapes,
     Shield,
     Sparkles,
     Square,

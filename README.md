@@ -37,14 +37,14 @@ The reasoning and sources behind these choices are in `docs/stack-research.md`.
 | Path | What it is |
 |---|---|
 | `src/routes/` | The pages, as file-based routes. |
-| `src/features/` | Building blocks of screens. |
+| `src/features/` | Building blocks of screens, and the component pages at `/components` in `component-docs/`. |
 | `src/api/` | The data layer. |
 | `src/components/ui/` | The Compass components and page templates. `index.ts` lists everything that can be imported. |
 | `src/styles/` | The one global stylesheet (`index.css`), the theme and token CSS, and `tokens.json`. |
 | `src/fonts/`, `src/hooks/`, `src/utils/` | Fonts, shared hooks and helpers. |
-| `docs/` | The component page (`npm run docs`): the site, guidance for each component in `content/`, and one example page per component in `previews/`. Also `design-system.md` and `stack-research.md`. |
+| `docs/` | What the component pages read: guidance for each component in `content/`, and one example page per component in `previews/`. Also `design-system.md` and `stack-research.md`. |
 | `tests/` | Playwright tests for the components, and tests for the lint rule. |
-| `scripts/` | Builds and serves the component page and the test previews. |
+| `scripts/` | Reads the props, guidance and examples the component pages show, serves the test previews, and writes the static-host fallbacks after a build. |
 | `eslint-rules/` | The rule that allows only semantic color classes. |
 
 In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import { api } from "@/api/db"`.
@@ -57,8 +57,11 @@ In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import 
 | `/` | `_app.index.tsx` | Redirects to the board of the one project, `CMP`. |
 | `/projects/$projectKey/board` | `_app.projects.$projectKey.board.tsx` | The board. Filters `q` (text) and `assignee` are search params. |
 | `/projects/$projectKey/board/$issueKey` | `_app.projects.$projectKey.board.$issueKey.tsx` | The board with an issue open over it (`src/features/issue-detail.tsx`). |
+| `/components` | `_docs.components.index.tsx` | Every foundation and component. `q` filters the list. |
+| `/components/$name` | `_docs.components.$name.tsx` | One component: a playground with a control per prop, the code, its props and how to use it. |
+| `/foundations/$name` | `_docs.foundations.$name.tsx` | One foundation: color, type, spacing, radius, elevation, motion or layout. |
 
-`__root.tsx` holds what every page shares (the router link setup and toasts). `_app.tsx` is the signed-in shell with the sidebar: it adds no path, and sends anyone without a session to `/login`.
+`__root.tsx` holds what every page shares (the router link setup and toasts). `_app.tsx` is the signed-in shell with the sidebar: it adds no path, and sends anyone without a session to `/login`. `_docs.tsx` is the shell around the component pages: it adds no path either, and needs no session, so the components can be shown to anyone.
 
 ## How the app is put together
 
@@ -69,6 +72,7 @@ In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import 
 - **Every view reads one list.** The board and the issue view both read the project's cached list of issues, so an edit in one shows in the other at once.
 - **Changes are optimistic.** `useUpdateIssue` writes the change to the cache first, saves it, and puts the list back with a toast if saving fails.
 - **Links use the router.** The root route connects React Aria's links to TanStack Router, so Compass navigation components don't reload the page.
+- **The components document themselves.** `/components` is part of the app: the same pages, props and examples, served from the app's own build. "Components" in the sidebar footer opens it, and it is public, so a link works for anyone.
 
 ## Data
 
@@ -100,9 +104,9 @@ When something the app needs is missing, it is added as a component rather than 
 | `npm run dev` | Runs the app at http://localhost:5173 with hot reload. |
 | `npm run build` | Builds the app into `dist/`. |
 | `npm run start` | Serves the built app locally. |
-| `npm run typecheck` | TypeScript, strict, over the app, the design system and the docs. |
+| `npm run typecheck` | TypeScript, strict, over the app, the design system and the component pages. |
 | `npm run lint` | ESLint over the app and the design system, including the color rule. |
-| `npm run docs` | The component page at http://localhost:4173: every component with a live playground, its props and guidance. |
+| `npm run docs:data` | Refreshes what the component pages read (props, guidance, examples). `dev`, `build` and `typecheck` run it first. |
 | `npm run test:behavior` | Behavior tests for the components. |
 | `npm run test:visual` | Screenshot and behavior tests for the components. |
 

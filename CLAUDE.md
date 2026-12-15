@@ -6,7 +6,7 @@ Compass is an issue tracker (a Jira-style app: boards, issues, comments). It is 
 
 - `npm ci` — install (once)
 - `npm run dev` — the app at http://localhost:5173. Use this to review app changes.
-- `npm run docs` — component docs site at http://localhost:4173 (playground with prop controls, code, props table, examples). Use this to review component changes.
+- The component pages are part of the app, at http://localhost:5173/components (playground with prop controls, code, props table, examples). Use them to review component changes. `npm run docs:data` refreshes what they read; `dev`, `build` and `typecheck` run it for you.
 - `npm run typecheck` / `npm run lint` (both cover all of `src/`)
 - `npm run build` — builds the app into `dist/`.
 - `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run test:behavior` — component behavior tests
@@ -26,7 +26,8 @@ Everything imports through `@/…`, which is `src/`.
   - `templates` — page templates with sample data.
 - `src/styles/` — global styles: `index.css` (the app's one stylesheet), `compass-variables.css` and `compass-theme.css` (the theme), `tokens.json` (the source of truth for the theme). The theme's token structure is still based on Untitled UI React's theme (MIT): keep `LICENSE-untitled-ui.txt` while that is true.
 - `src/fonts/`, `src/hooks/`, `src/utils/` — fonts, shared hooks, and helpers such as `cx`.
-- `docs/` — the component page: `registry.tsx` (pages and starting props), `content/<Name>.md` (guidance), `previews/<Name>.html` (one example page per component, also used by the tests), `foundations.tsx`, `app.tsx`, `playground.tsx`.
+- `docs/` — what the component pages read: `content/<Name>.md` (guidance) and `previews/<Name>.html` (one example page per component, also used by the tests). Also `design-system.md` and `stack-research.md`.
+- `src/features/component-docs/` — the component pages themselves, at `/components` and `/foundations/<name>` (public, outside the signed-in shell): `registry.tsx` (pages and starting props), `foundations.tsx`, `playground.tsx`, `pages.tsx`, `shell.tsx`, `paths.ts`.
 - `tests/visual/` — `interactions.spec.ts` (behavior tests), `components.spec.ts` and `__screenshots__/` (screenshot tests).
 - `scripts/` — builds and serves the component page and the test previews. `eslint-rules/` — the color rule.
 - `index.html`, `vite.config.ts` — the app's entry page and build config.
@@ -46,6 +47,6 @@ Everything imports through `@/…`, which is `src/`.
 - Semantic color classes only (`bg-primary`, `text-tertiary`, `border-secondary`, `bg-error-50`), in the app too. The `compass/no-raw-colors` ESLint rule blocks Tailwind's palette, hex colors and `palette-*`.
 - Build new components on React Aria Components where it fits; use `focusRing` for focus; status needs an icon and a word, never color alone.
 - Prop conventions: `variant` = look, `color` = meaning, `size` sm/md/lg, `is*` booleans, `iconLeading`/`iconTrailing`, `label` + `hint` + `errorMessage`, `x` / `defaultX` / `onXChange`. Write JSDoc on every prop: the docs read it.
-- A new component needs: export in `src/components/ui/index.ts`, a preview in `docs/previews/`, `docs/content/<Name>.md`, an entry in `docs/registry.tsx`, an entry in `CHANGELOG.md`, and a behavior test if it has its own keyboard or pointer handling.
+- A new component needs: export in `src/components/ui/index.ts`, a preview in `docs/previews/`, `docs/content/<Name>.md`, an entry in `src/features/component-docs/registry.tsx`, an entry in `CHANGELOG.md`, and a behavior test if it has its own keyboard or pointer handling.
 - Microcopy: sentence case, verb-first buttons, no exclamation marks. This applies to the app as well.
 - Never rename or remove a prop or token without an entry under "Removed" in `CHANGELOG.md`; the app must be updated in the same change.

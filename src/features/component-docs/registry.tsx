@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { ChartColumn, ChevronDown, CircleQuestionMark, CreditCard, Download, Folder, House, LifeBuoy, ListFilter, Mail, Plus, Search, Settings, Share2, Star, Trash, Users } from "@/components/ui/icons";
 import type { Play } from "./playground";
-import * as C from "./ui";
+import * as C from "@/components/ui";
 
 export interface Page {
     /** Matches docs/previews/<id>.html and docs/content/<id>.md. */
@@ -323,7 +323,7 @@ export const pages: Page[] = [
             {
                 name: "Select",
                 component: C.Select,
-                doc: BASE + "select/select.tsx#_Select",
+                doc: BASE + "select/select.tsx#Select",
                 wrap: "w-72 flex-col",
                 args: { label: "Role", placeholder: "Select a role", hint: "Admins can manage billing.", size: "md", defaultSelectedKey: "member", items: roles, onSelectionChange: noop },
                 inner: "{(item) => <Select.Item id={item.id}>{item.label}</Select.Item>}",

@@ -15,6 +15,7 @@ import {
     ListFilter,
     Plus,
     Settings,
+    Shapes,
     SquarePen,
 } from "@/components/ui/icons";
 import { AppLayout, Button, CommandPalette, toast, useCommandPaletteShortcut } from "@/components/ui";
@@ -67,6 +68,8 @@ const navigation = (projects: { key: string; name: string }[]) => {
         },
     ];
     const footerItems = [
+        // The components the app is built from, at /components. Public pages, outside this shell.
+        { label: "Components", href: "/components", icon: Shapes },
         { label: "Settings", href: "/settings", icon: Settings },
         { label: "Help", href: "/help", icon: CircleQuestionMark },
     ];

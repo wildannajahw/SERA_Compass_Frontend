@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import compass from "./eslint-rules/index.js";
 
 export default [
-  { ignores: ["dist/**", "src/routeTree.gen.ts", "docs-dist/**", "docs/.generated/**", "tests/**/.build/**", "node_modules/**"] },
+  { ignores: ["dist/**", "src/routeTree.gen.ts", "src/features/component-docs/.generated/**", "tests/**/.build/**", "node_modules/**"] },
   {
     files: ["**/*.{js,jsx,ts,tsx,mjs}"],
     languageOptions: {

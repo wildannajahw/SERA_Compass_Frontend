@@ -35,7 +35,7 @@ A design system owner replies within a week: accept, adjust, or keep it local to
 - Export it from `src/components/ui/index.ts`, write JSDoc for each prop, and add `docs/previews/<Name>.html` showing its variants.
 - If it has behavior beyond what React Aria gives it (its own keyboard handling, editing, drag, scrolling), add a test for that behavior to `tests/visual/interactions.spec.ts`.
 - Add a card for it to the Compass design system page so designers can see it.
-- Add it to the docs: `docs/content/<Name>.md` (one summary sentence, then bullets on how to use it) and an entry in `docs/registry.tsx`. Check its page with `npm run docs`.
+- Add it to the docs: `docs/content/<Name>.md` (one summary sentence, then bullets on how to use it) and an entry in `src/features/component-docs/registry.tsx`. Check its page at http://localhost:5173/components with `npm run dev`.
 
 ## Checks every pull request must pass
 

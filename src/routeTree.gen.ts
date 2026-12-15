@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as DocsRouteImport } from './routes/_docs'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
 import { Route as AppSplatRouteImport } from './routes/_app.$'
@@ -21,6 +22,10 @@ import { Route as AppInboxRouteImport } from './routes/_app.inbox'
 import { Route as AppMyIssuesRouteImport } from './routes/_app.my-issues'
 import { Route as AppSettingsRouteImport } from './routes/_app.settings'
 import { Route as AppIssuesNewRouteImport } from './routes/_app.issues.new'
+import { Route as DocsComponentsIndexRouteImport } from './routes/_docs.components.index'
+import { Route as DocsComponentsNameRouteImport } from './routes/_docs.components.$name'
+import { Route as DocsFoundationsIndexRouteImport } from './routes/_docs.foundations.index'
+import { Route as DocsFoundationsNameRouteImport } from './routes/_docs.foundations.$name'
 import { Route as AppProjectsProjectKeyBacklogRouteImport } from './routes/_app.projects.$projectKey.backlog'
 import { Route as AppProjectsProjectKeyBoardRouteImport } from './routes/_app.projects.$projectKey.board'
 import { Route as AppProjectsProjectKeyIssuesRouteImport } from './routes/_app.projects.$projectKey.issues'
@@ -28,6 +33,10 @@ import { Route as AppProjectsProjectKeyBoardIssueKeyRouteImport } from './routes
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/_docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -85,6 +94,26 @@ const AppIssuesNewRoute = AppIssuesNewRouteImport.update({
   path: '/issues/new',
   getParentRoute: () => AppRoute,
 } as any)
+const DocsComponentsIndexRoute = DocsComponentsIndexRouteImport.update({
+  id: '/components/',
+  path: '/components/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsComponentsNameRoute = DocsComponentsNameRouteImport.update({
+  id: '/components/$name',
+  path: '/components/$name',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsFoundationsIndexRoute = DocsFoundationsIndexRouteImport.update({
+  id: '/foundations/',
+  path: '/foundations/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsFoundationsNameRoute = DocsFoundationsNameRouteImport.update({
+  id: '/foundations/$name',
+  path: '/foundations/$name',
+  getParentRoute: () => DocsRoute,
+} as any)
 const AppProjectsProjectKeyBacklogRoute =
   AppProjectsProjectKeyBacklogRouteImport.update({
     id: '/projects/$projectKey/backlog',
@@ -122,12 +151,17 @@ export interface FileRoutesByFullPath {
   '/my-issues': typeof AppMyIssuesRoute
   '/settings': typeof AppSettingsRoute
   '/issues/new': typeof AppIssuesNewRoute
+  '/components/$name': typeof DocsComponentsNameRoute
+  '/foundations/$name': typeof DocsFoundationsNameRoute
+  '/components/': typeof DocsComponentsIndexRoute
+  '/foundations/': typeof DocsFoundationsIndexRoute
   '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
   '/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
   '/projects/$projectKey/board/$issueKey': typeof AppProjectsProjectKeyBoardIssueKeyRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof AppIndexRoute
   '/login': typeof LoginRoute
   '/$': typeof AppSplatRoute
   '/dashboards': typeof AppDashboardsRoute
@@ -137,8 +171,11 @@ export interface FileRoutesByTo {
   '/inbox': typeof AppInboxRoute
   '/my-issues': typeof AppMyIssuesRoute
   '/settings': typeof AppSettingsRoute
-  '/': typeof AppIndexRoute
   '/issues/new': typeof AppIssuesNewRoute
+  '/components/$name': typeof DocsComponentsNameRoute
+  '/foundations/$name': typeof DocsFoundationsNameRoute
+  '/components': typeof DocsComponentsIndexRoute
+  '/foundations': typeof DocsFoundationsIndexRoute
   '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
   '/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
@@ -147,6 +184,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_docs': typeof DocsRouteWithChildren
   '/login': typeof LoginRoute
   '/_app/$': typeof AppSplatRoute
   '/_app/dashboards': typeof AppDashboardsRoute
@@ -158,6 +196,10 @@ export interface FileRoutesById {
   '/_app/settings': typeof AppSettingsRoute
   '/_app/': typeof AppIndexRoute
   '/_app/issues/new': typeof AppIssuesNewRoute
+  '/_docs/components/$name': typeof DocsComponentsNameRoute
+  '/_docs/foundations/$name': typeof DocsFoundationsNameRoute
+  '/_docs/components/': typeof DocsComponentsIndexRoute
+  '/_docs/foundations/': typeof DocsFoundationsIndexRoute
   '/_app/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
   '/_app/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
   '/_app/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
@@ -177,12 +219,17 @@ export interface FileRouteTypes {
     | '/my-issues'
     | '/settings'
     | '/issues/new'
+    | '/components/$name'
+    | '/foundations/$name'
+    | '/components/'
+    | '/foundations/'
     | '/projects/$projectKey/backlog'
     | '/projects/$projectKey/board'
     | '/projects/$projectKey/issues'
     | '/projects/$projectKey/board/$issueKey'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/login'
     | '/$'
     | '/dashboards'
@@ -192,8 +239,11 @@ export interface FileRouteTypes {
     | '/inbox'
     | '/my-issues'
     | '/settings'
-    | '/'
     | '/issues/new'
+    | '/components/$name'
+    | '/foundations/$name'
+    | '/components'
+    | '/foundations'
     | '/projects/$projectKey/backlog'
     | '/projects/$projectKey/board'
     | '/projects/$projectKey/issues'
@@ -201,6 +251,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_app'
+    | '/_docs'
     | '/login'
     | '/_app/$'
     | '/_app/dashboards'
@@ -212,6 +263,10 @@ export interface FileRouteTypes {
     | '/_app/settings'
     | '/_app/'
     | '/_app/issues/new'
+    | '/_docs/components/$name'
+    | '/_docs/foundations/$name'
+    | '/_docs/components/'
+    | '/_docs/foundations/'
     | '/_app/projects/$projectKey/backlog'
     | '/_app/projects/$projectKey/board'
     | '/_app/projects/$projectKey/issues'
@@ -220,6 +275,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
+  DocsRoute: typeof DocsRouteWithChildren
   LoginRoute: typeof LoginRoute
 }
 
@@ -230,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_docs': {
+      id: '/_docs'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -308,6 +371,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/issues/new'
       preLoaderRoute: typeof AppIssuesNewRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_docs/components/': {
+      id: '/_docs/components/'
+      path: '/components'
+      fullPath: '/components/'
+      preLoaderRoute: typeof DocsComponentsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/_docs/components/$name': {
+      id: '/_docs/components/$name'
+      path: '/components/$name'
+      fullPath: '/components/$name'
+      preLoaderRoute: typeof DocsComponentsNameRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/_docs/foundations/': {
+      id: '/_docs/foundations/'
+      path: '/foundations'
+      fullPath: '/foundations/'
+      preLoaderRoute: typeof DocsFoundationsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/_docs/foundations/$name': {
+      id: '/_docs/foundations/$name'
+      path: '/foundations/$name'
+      fullPath: '/foundations/$name'
+      preLoaderRoute: typeof DocsFoundationsNameRouteImport
+      parentRoute: typeof DocsRoute
     }
     '/_app/projects/$projectKey/backlog': {
       id: '/_app/projects/$projectKey/backlog'
@@ -389,8 +480,25 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface DocsRouteChildren {
+  DocsComponentsNameRoute: typeof DocsComponentsNameRoute
+  DocsFoundationsNameRoute: typeof DocsFoundationsNameRoute
+  DocsComponentsIndexRoute: typeof DocsComponentsIndexRoute
+  DocsFoundationsIndexRoute: typeof DocsFoundationsIndexRoute
+}
+
+const DocsRouteChildren: DocsRouteChildren = {
+  DocsComponentsNameRoute: DocsComponentsNameRoute,
+  DocsFoundationsNameRoute: DocsFoundationsNameRoute,
+  DocsComponentsIndexRoute: DocsComponentsIndexRoute,
+  DocsFoundationsIndexRoute: DocsFoundationsIndexRoute,
+}
+
+const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
+  DocsRoute: DocsRouteWithChildren,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport

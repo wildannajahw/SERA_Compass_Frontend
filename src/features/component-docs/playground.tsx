@@ -1,7 +1,8 @@
 import type { ComponentType, ReactNode } from "react";
 import { Component, isValidElement, useMemo, useState } from "react";
 import * as Icons from "@/components/ui/icons";
-import { Button, Input, NativeSelect, Tabs, TextArea, Toggle, cx } from "./ui";
+import { Button, Input, NativeSelect, Tabs, TextArea, Toggle } from "@/components/ui";
+import { cx } from "@/utils/cx";
 
 /* ---------- types ---------- */
 
@@ -48,7 +49,12 @@ const exportedIconName = (value: unknown) => (value == null ? undefined : Object
 
 // State props: setting them without their change handler would freeze the component, so the playground offers the `default…` twin instead.
 const CONTROLLED = new Set(["value", "isSelected", "isOpen", "selectedKeys", "selectedKey", "expandedKeys", "inputValue", "searchValue", "selectedView", "dateRange", "hiddenColumns", "pinnedColumns", "columnWidths", "sortDescriptor", "selectedItems"]);
-const TEXT_NODES = /ReactNode|ReactElement|string/;
+// Types a text box can really produce. It has to match the whole type: `string[]` and
+// `{ name: string }` merely contain "string", and handing those a string crashes the component.
+const TEXT_TYPE = /^(string|number|boolean|ReactNode|ReactElement|null|undefined)(\s*\|\s*(string|number|boolean|ReactNode|ReactElement|null|undefined))*$/;
+// Collections, which get a JSON editor that starts empty when the playground has no value for them.
+const LIST_TYPE = /\[\]$|^(Record|Array|Iterable|Set|Map)</;
+const emptyList = (type: string) => (/\[\]$|^(Array|Iterable|Set)</.test(type) ? [] : {});
 
 type Kind = "select" | "boolean" | "number" | "text" | "icon" | "json" | "event" | "none";
 
@@ -71,7 +77,8 @@ export const kindOf = (p: PropDoc, value: unknown, hidden: Set<string>): Kind =>
     if (literals(p).length > 1) return "select";
     if (value !== undefined && typeof value === "object" && value !== null) return isJson(value) && JSON.stringify(value).length < 4000 ? "json" : "none";
     if (p.type === "number" || typeof value === "number") return "number";
-    if (TEXT_NODES.test(p.type) && (value === undefined || typeof value === "string")) return "text";
+    if (TEXT_TYPE.test(p.type) && (value === undefined || typeof value === "string")) return "text";
+    if (value === undefined && LIST_TYPE.test(p.type)) return "json";
     return "none";
 };
 
@@ -100,7 +107,9 @@ const JsonControl = ({ label, value, onChange }: { label: string; value: unknown
 };
 
 const Control = ({ prop, kind, value, onChange, choices }: { prop: PropDoc; kind: Kind; value: unknown; onChange: (v: unknown) => void; choices?: string[] }) => {
-    if (kind === "boolean") return <Toggle aria-label={prop.name} size="sm" isSelected={value === true} onChange={(v: boolean) => onChange(v)} />;
+    // With no value of its own the prop is at its documented default, which is what the component
+    // renders: a switch showing `false` for a prop that defaults to true could only be turned on.
+    if (kind === "boolean") return <Toggle aria-label={prop.name} size="sm" isSelected={value === undefined ? prop.default === "true" : value === true} onChange={(v: boolean) => onChange(v)} />;
     if (kind === "select")
         return (
             <NativeSelect
@@ -123,7 +132,7 @@ const Control = ({ prop, kind, value, onChange, choices }: { prop: PropDoc; kind
         );
     if (kind === "number")
         return <Input aria-label={prop.name} size="sm" type="number" value={value === undefined ? "" : String(value)} onChange={(v: string) => onChange(v === "" ? undefined : Number(v))} />;
-    if (kind === "json") return <JsonControl label={prop.name} value={value} onChange={onChange} />;
+    if (kind === "json") return <JsonControl label={prop.name} value={value === undefined ? emptyList(prop.type) : value} onChange={onChange} />;
     return <Input aria-label={prop.name} size="sm" value={typeof value === "string" ? value : ""} placeholder="Not set" onChange={(v: string) => onChange(v === "" ? undefined : v)} />;
 };
 
