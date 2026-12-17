@@ -252,7 +252,7 @@ export const pages: Page[] = [
     },
     { id: "DropdownVariants", title: "Dropdown variants", group: "Actions", plays: [] },
     { id: "DropdownIntegration", title: "DropdownIntegration", group: "Actions", plays: [] },
-    { id: "AppleSignInButton", title: "AppleSignInButton", group: "Actions", plays: [{ name: "AppleSignInButton", component: C.AppleSignInButton, doc: BASE + "buttons/apple-sign-in-button.tsx#AppleSignInButton", args: { clientId: "com.example.compass", redirectURI: "https://example.com/auth/apple", color: "black", label: "sign in", hasBorder: false, scope: "name email" }, wrap: "w-80 flex-col" }] },
+    { id: "AppleSignInButton", title: "AppleSignInButton", group: "Actions", plays: [{ name: "AppleSignInButton", component: C.AppleSignInButton, doc: BASE + "buttons/apple-sign-in-button.tsx#AppleSignInButton", args: { clientId: "com.example.compass", redirectURI: "https://example.com/auth/apple", color: "auto", label: "sign in", hasBorder: true, size: "lg", scope: "name email" }, wrap: "w-80 flex-col" }] },
     { id: "SocialButton", title: "SocialButton", group: "Actions", plays: [{ name: "SocialButton", component: C.SocialButton, doc: BASE + "buttons/social-button.tsx#SocialButton", args: { social: "google", variant: "color", size: "md", children: "Continue with Google", onPress: noop }, wrap: "w-80 flex-col", optional: ["href"], hide: ["href"] }] },
     {
         id: "AppStoreButtons",

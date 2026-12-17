@@ -19,8 +19,9 @@ import googleMark from "./social-logos/google.svg";
  * software that runs on Apple's own operating systems, and says you may not embed it in a software
  * product, extract it, modify it or redistribute it. Compass is a web app, and a component library
  * embeds, recolors and redistributes every mark in it, so that file cannot live here. Do not wire
- * it in. For a real Sign in with Apple button on the web, use `AppleSignInButton`, which draws
- * Apple's own button from Apple's servers, and leave this mark as the stand-in.
+ * it in. For a real Sign in with Apple button on the web, put an `AppleSignInProvider` around the
+ * app: `SocialButton social="apple"` then hands off to Apple's own script, and this mark is what
+ * shows without one.
  *
  * Each provider also sets rules for its mark that code cannot enforce. Dribbble's media kit asks
  * that its logo not brand another application; check each provider's terms before launch.

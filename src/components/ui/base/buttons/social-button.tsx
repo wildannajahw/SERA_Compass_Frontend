@@ -2,6 +2,7 @@ import type { ComponentType, ReactElement, ReactNode, RefAttributes } from "reac
 import type { ButtonProps as AriaButtonProps, LinkProps as AriaLinkProps } from "react-aria-components";
 import { Button as AriaButton, Link as AriaLink } from "react-aria-components";
 import { cx } from "@/utils/cx";
+import { AppleSignInButton, useAppleSignIn } from "./apple-sign-in-button";
 import type { SocialMarkProps } from "./social-logos";
 import { AppleLogo, DribbleLogo, FacebookLogo, FigmaLogo, FigmaLogoOutlined, GoogleLogo, TwitterLogo } from "./social-logos";
 
@@ -88,6 +89,24 @@ export const SocialButton: {
     (props: LinkProps): ReactElement<LinkProps>;
     (props: ButtonProps): ReactElement<ButtonProps>;
 } = ({ size = "lg", variant = "brand", social, className, children, isDisabled, ...rest }: SocialButtonProps) => {
+    const apple = useAppleSignIn();
+
+    // Apple's mark cannot ship here, so where a page has configured Apple this hands the button to
+    // Apple's own script (see apple-sign-in-button.tsx). Apple draws its own surface and wording, so
+    // `variant` only chooses between Apple's two colors and `children` is Apple's to decide. Without
+    // an AppleSignInProvider the stand-in below is what renders, which is what the docs pages show.
+    if (social === "apple" && apple && !isDisabled) {
+        return (
+            <AppleSignInButton
+                size={size}
+                color={variant === "brand" ? "black" : "auto"}
+                hasBorder={variant !== "brand"}
+                label={typeof children === "string" && /sign ?up|create/i.test(children) ? "sign up" : "sign in"}
+                className={className}
+            />
+        );
+    }
+
     const provider = providers[social];
     const surface = styles.colors[variant === "brand" ? provider.brandSurface : "gray"];
     const Logo = (variant === "gray" && provider.grayLogo) || provider.logo;
