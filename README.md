@@ -1,8 +1,8 @@
 # Compass
 
-Compass is an issue tracker: projects, boards, issues and comments, in the style of Jira and Linear. This repository holds the web app and the design system it is built from.
+Compass is a set of React components — buttons, inputs, selects, navigation, tables, charts, and originals such as `Board`, `IssueCard`, `RichTextEditor` and `DataGrid` — with its own Tailwind CSS v4 theme and design tokens. They were built for an issue tracker in the style of Jira and Linear, and are usable in any app.
 
-It is at an early stage. What works today: a project board with drag and drop (mouse, touch and keyboard), filters kept in the URL, and an issue view that opens over the board where the title, description, status, priority, assignee and estimate can be edited. There is no server yet: data lives in the browser (see "Data" below).
+This repository holds the components and the pages that document them. The issue tracker's own screens and page templates were removed; what runs here is the component reference at `/components`.
 
 ## Run it
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-The app opens at http://localhost:5173.
+The component pages open at http://localhost:5173/components.
 
 ## Stack
 
@@ -22,7 +22,6 @@ The app opens at http://localhost:5173.
 |---|---|
 | Build | Vite, as a client-rendered app (no server rendering) |
 | Routing and URL state | TanStack Router: file-based routes, typed search params validated with Zod |
-| Server state | TanStack Query: one cached list of issues per project, optimistic updates with rollback |
 | Components | The Compass components in `src/components/ui/` (React 19, React Aria Components, Tailwind CSS v4) |
 | Drag and drop | React Aria, through the `Board` component |
 | Rich text | Tiptap, through the `RichTextEditor` component |
@@ -36,10 +35,9 @@ The reasoning and sources behind these choices are in `docs/stack-research.md`.
 
 | Path | What it is |
 |---|---|
-| `src/routes/` | The pages, as file-based routes. |
-| `src/features/` | Building blocks of screens, and the component pages at `/components` in `component-docs/`. |
-| `src/api/` | The data layer. |
-| `src/components/ui/` | The Compass components and page templates. `index.ts` lists everything that can be imported. |
+| `src/routes/` | The pages, as file-based routes: the component pages and a 404. |
+| `src/features/` | The component pages at `/components`, in `component-docs/`. |
+| `src/components/ui/` | The Compass components. `index.ts` lists everything that can be imported. |
 | `src/styles/` | The one global stylesheet (`index.css`), the theme and token CSS, and `tokens.json`. |
 | `src/fonts/`, `src/hooks/`, `src/utils/` | Fonts, shared hooks and helpers. |
 | `docs/` | What the component pages read: guidance for each component in `content/`, and one example page per component in `previews/`. Also `design-system.md` and `stack-research.md`. |
@@ -47,38 +45,26 @@ The reasoning and sources behind these choices are in `docs/stack-research.md`.
 | `scripts/` | Reads the props, guidance and examples the component pages show, serves the test previews, and writes the static-host fallbacks after a build. |
 | `eslint-rules/` | The rule that allows only semantic color classes. |
 
-In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import { api } from "@/api/db"`.
+In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import { Plus } from "@/components/ui/icons"`.
 
 ## Pages
 
 | URL | Route file | What it shows |
 |---|---|---|
-| `/login` | `login.tsx` | Sign in (`src/features/sign-in.tsx`). `redirect` is the page to return to afterwards. |
-| `/` | `_app.index.tsx` | Redirects to the board of the one project, `CMP`. |
-| `/projects/$projectKey/board` | `_app.projects.$projectKey.board.tsx` | The board. Filters `q` (text) and `assignee` are search params. |
-| `/projects/$projectKey/board/$issueKey` | `_app.projects.$projectKey.board.$issueKey.tsx` | The board with an issue open over it (`src/features/issue-detail.tsx`). |
+| `/` | `index.tsx` | Redirects to `/components`. |
 | `/components` | `_docs.components.index.tsx` | Every foundation and component. `q` filters the list. |
 | `/components/$name` | `_docs.components.$name.tsx` | One component: a playground with a control per prop, the code, its props and how to use it. |
 | `/foundations/$name` | `_docs.foundations.$name.tsx` | One foundation: color, type, spacing, radius, elevation, motion or layout. |
+| anything else | `$.tsx` | Not found. |
 
-`__root.tsx` holds what every page shares (the router link setup and toasts). `_app.tsx` is the signed-in shell with the sidebar: it adds no path, and sends anyone without a session to `/login`. `_docs.tsx` is the shell around the component pages: it adds no path either, and needs no session, so the components can be shown to anyone.
+`__root.tsx` holds what every page shares (the router link setup and toasts). `_docs.tsx` is the shell around the component pages: it adds no path, and needs no session, so the components can be shown to anyone.
 
-## How the app is put together
+## How it is put together
 
 - **Routes** are files in `src/routes/`. The route tree (`src/routeTree.gen.ts`) is generated by the dev server and the build; don't edit it.
-- **An issue is a URL.** `/projects/CMP/board/CMP-147` shows the board with that issue open over it, and survives a refresh or being shared. Closing it goes back to `/projects/CMP/board`.
-- **Filters are in the URL** (`?q=refund&assignee=ravi`), declared and validated in the board route.
-- **Pages need a session.** Opening any page under `_app` without one goes to `/login?redirect=…`, and signing in returns there. Signing out from the account card in the sidebar goes back to `/login`.
-- **Every view reads one list.** The board and the issue view both read the project's cached list of issues, so an edit in one shows in the other at once.
-- **Changes are optimistic.** `useUpdateIssue` writes the change to the cache first, saves it, and puts the list back with a toast if saving fails.
+- **Filters are in the URL.** The list on the component pages is filtered with `?q=`, declared and validated in `_docs.tsx`.
 - **Links use the router.** The root route connects React Aria's links to TanStack Router, so Compass navigation components don't reload the page.
-- **The components document themselves.** `/components` is part of the app: the same pages, props and examples, served from the app's own build. "Components" in the sidebar footer opens it, and it is public, so a link works for anyone.
-
-## Data
-
-`src/api/db.ts` stands in for a server: it keeps issues in memory, saves them to `localStorage` under `compass.issues.v1`, and answers through async functions with a short delay. To start from the sample data again, clear that key.
-
-Sign-in is a stand-in too. Every sample person (`dana@company.com`, `ravi@company.com`, …) signs in with the password in `DEMO_PASSWORD`, and the sign-in page has a "Sign in as Dana Whitfield" shortcut. The session is the person's id under `compass.session.v1`: in `localStorage` with "Remember me", otherwise in `sessionStorage`. To connect a real API, replace the functions in that file; the query hooks in `src/api/queries.ts` and the screens stay as they are.
+- **The components document themselves.** `/components` is served from the app's own build: the same components, props and examples the tests render.
 
 ## Components
 
@@ -87,25 +73,24 @@ The app is built only from the components in `src/components/ui/`, imported from
 - **General-purpose** (`base`, `application`, `foundations`, `shared-assets`): buttons, inputs, selects, navigation, tables, charts and artwork.
 - **Compass originals** (`compass`): Board, IssueCard, InlineEdit, UserPicker, RichTextEditor, CommandPalette, FilterBar, DataGrid, CalendarView, ActivityFeed, PermissionMatrix, Toast and more.
 - **Icons** (`icons`): Lucide plus Compass's own file-type icons. All icons come from this one module.
-- **Templates** (`templates`): page templates with sample data.
 
-A few rules hold everywhere, the app included:
+A few rules hold everywhere:
 
 - Only semantic color classes (`bg-primary`, `text-tertiary`, `border-secondary`). The `compass/no-raw-colors` ESLint rule blocks Tailwind's palette and hex colors.
 - Status is shown with an icon and a word, never color alone.
 - Microcopy is in sentence case, buttons start with a verb, and there are no exclamation marks.
 
-When something the app needs is missing, it is added as a component rather than written as one-off UI in a route. What a new component needs (docs page, preview, changelog entry, tests) is listed in `CONTRIBUTING.md` and `docs/design-system.md`.
+What a new component needs (docs page, preview, changelog entry, tests) is listed in `CONTRIBUTING.md` and `docs/design-system.md`.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Runs the app at http://localhost:5173 with hot reload. |
-| `npm run build` | Builds the app into `dist/`. |
-| `npm run start` | Serves the built app locally. |
-| `npm run typecheck` | TypeScript, strict, over the app, the design system and the component pages. |
-| `npm run lint` | ESLint over the app and the design system, including the color rule. |
+| `npm run dev` | Runs the component pages at http://localhost:5173 with hot reload. |
+| `npm run build` | Builds the component pages into `dist/`. |
+| `npm run start` | Serves the built pages locally. |
+| `npm run typecheck` | TypeScript, strict, over the components and the component pages. |
+| `npm run lint` | ESLint over all of `src/`, including the color rule. |
 | `npm run docs:data` | Refreshes what the component pages read (props, guidance, examples). `dev`, `build` and `typecheck` run it first. |
 | `npm run test:behavior` | Behavior tests for the components. |
 | `npm run test:visual` | Screenshot and behavior tests for the components. |
@@ -114,9 +99,8 @@ More on the components, tokens and tests: `docs/design-system.md`.
 
 ## Not built yet
 
-- A server, real sign-in (passwords, password reset, passkeys or SSO) and real-time updates. The plan from the research is a REST or tRPC API on Postgres with server-sent change events.
-- Creating issues, a backlog, sprints, comments in the app (the components for comments exist), and more than one project.
-- Tests for the app itself. The existing tests cover the components.
+- A package build: the components are used from the source in this repository, not published to npm.
+- A Figma library and SVG logo exports. See "Not included yet" in `docs/design-system.md`.
 
 ## License
 

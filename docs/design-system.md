@@ -1,6 +1,6 @@
 # Compass design system
 
-The components, Tailwind CSS v4 theme and design tokens that the Compass app is built from. They are part of the app's own source: components in `src/components/ui/`, global styles in `src/styles/`. This page covers how to use and test them; `README.md` covers the app. The live reference is the app's own component pages: `npm run dev`, then http://localhost:5173/components.
+The Compass components, Tailwind CSS v4 theme and design tokens: components in `src/components/ui/`, global styles in `src/styles/`. This page covers how to use and test them; `README.md` covers the repository. The live reference is the app's own component pages: `npm run dev`, then http://localhost:5173/components.
 
 ## Use it in the app
 
@@ -23,7 +23,7 @@ Only use semantic classes (`bg-primary`, `text-tertiary`, `border-secondary`, `b
 
 | Path | What it is |
 |---|---|
-| `src/components/ui/` | Components (`base`, `application`, `foundations`, `shared-assets`, `compass`) and page templates (`templates`). `index.ts` lists everything that can be imported. |
+| `src/components/ui/` | Components (`base`, `application`, `foundations`, `shared-assets`, `compass`). `index.ts` lists everything that can be imported. |
 | `src/styles/` | `index.css` (the app's stylesheet), `compass-variables.css` (token values for light and dark) and `compass-theme.css` (Tailwind v4 theme), both generated from `tokens.json`, the source of truth for color, type, spacing, radius, elevation, motion, layout and z-index. |
 | `src/fonts/` | Geist and Geist Mono (SIL Open Font License). |
 | `src/hooks/`, `src/utils/` | Shared hooks and helpers (`cx`). |
@@ -43,7 +43,6 @@ Built for the Compass app, and usable anywhere:
 | `InlineEdit` | Editing a title or a single detail in place. |
 | `UserPicker` | Picking an assignee, a reviewer or watchers. |
 | `RichTextEditor` (+ `getMentionedIds`) | Descriptions and comments, with mentions; `isReadOnly` shows saved content. |
-| `IssueDetailTemplate` | A reference layout for an issue page. |
 
 ## Back-office components
 
@@ -78,7 +77,7 @@ To remember a person's layout, save `columnWidths`, `pinnedColumns` and `hiddenC
 
 ## Component docs
 
-The component pages are part of the app: run `npm run dev` and open http://localhost:5173/components. They need no session, so the components can be shown to anyone the app is deployed to, and "Components" at the foot of the app's sidebar opens them. Each component page has:
+The component pages are the app: run `npm run dev` and open http://localhost:5173/components. They need no session, so the components can be shown to anyone the pages are deployed to. Each component page has:
 
 - a **playground**: the live component with a control for every prop that can be set from a form. Lists such as `items`, `rows` or `columns` are edited as JSON; function and element props are set in code and listed in the table;
 - the **code** for the props you've set, ready to copy;
@@ -130,7 +129,7 @@ To add a component to the visual tests, add `docs/previews/<Name>.html` (copy an
 
 ## Using it outside this project
 
-The design system is part of the Compass app and is not built or published as a package: the package build and the iOS and Android token export were removed when the project was reorganised. `src/styles/tokens.json` is still the source of truth for the theme, so both can be added back if another app needs them. Record every change to a component or token in `CHANGELOG.md`.
+The design system is not built or published as a package: the package build and the iOS and Android token export were removed when the project was reorganised. `src/styles/tokens.json` is still the source of truth for the theme, so both can be added back if another app needs them. Record every change to a component or token in `CHANGELOG.md`.
 
 ## Not included yet
 

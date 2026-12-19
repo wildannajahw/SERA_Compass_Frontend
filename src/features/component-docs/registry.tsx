@@ -11,13 +11,13 @@ export interface Page {
     group: string;
     /** One line under the title. Default: the first paragraph of docs/content/<id>.md. */
     summary?: string;
-    /** Components with a live playground. Empty for ready-made pieces and templates, which only show examples. */
+    /** Components with a live playground. Empty for ready-made pieces, which only show examples. */
     plays: Play[];
     /** False for examples that open over the whole page (a modal), where the playground shows them instead. */
     examples?: boolean;
 }
 
-export const GROUPS = ["Actions", "Forms", "Display", "Back office", "Charts", "Feedback", "Navigation", "Templates"];
+export const GROUPS = ["Actions", "Forms", "Display", "Back office", "Charts", "Feedback", "Navigation"];
 
 const BASE = "base/";
 const APP = "application/";
@@ -1141,16 +1141,4 @@ export const pages: Page[] = [
     { id: "SidebarSectionDividers", title: "SidebarSectionDividers", group: "Navigation", plays: [] },
     { id: "SidebarSubheadings", title: "SidebarSubheadings", group: "Navigation", plays: [] },
     { id: "AccountMenus", title: "Account menus", group: "Navigation", plays: [] },
-
-    /* Templates */
-    { id: "DashboardTemplate", title: "Dashboard", group: "Templates", plays: [] },
-    { id: "DataTableTemplate", title: "Data table page", group: "Templates", plays: [] },
-    { id: "ListDetailTemplate", title: "List and detail", group: "Templates", plays: [] },
-    { id: "IssueDetailTemplate", title: "Issue detail", group: "Templates", plays: [] },
-    { id: "FormTemplate", title: "Form page", group: "Templates", plays: [] },
-    { id: "SettingsTemplate", title: "Settings page", group: "Templates", plays: [] },
-    { id: "SignInTemplate", title: "Sign in", group: "Templates", plays: [] },
-    { id: "SignUpTemplate", title: "Sign up", group: "Templates", plays: [] },
-    { id: "OnboardingTemplate", title: "Onboarding", group: "Templates", plays: [] },
-    { id: "PageStatesTemplate", title: "Page states", group: "Templates", plays: [] },
 ];

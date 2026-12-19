@@ -170,15 +170,6 @@ export { DocumentsIllustration } from "./shared-assets/illustrations/documents";
 export { Illustration } from "./shared-assets/illustrations/index";
 export { GradientScan, QRCode } from "./shared-assets/qr-code";
 export { SectionDivider } from "./shared-assets/section-divider";
-export { AppShell, DashboardTemplate } from "./templates/app-shell";
-export { SignInTemplate, SignUpTemplate } from "./templates/auth";
-export { DataTableTemplate } from "./templates/data-table-page";
-export { FormTemplate } from "./templates/form-page";
-export { IssueDetailTemplate } from "./templates/issue-detail";
-export { ListDetailTemplate } from "./templates/list-detail";
-export { OnboardingTemplate } from "./templates/onboarding";
-export { PageEmptyState, PageLoadingState, PageErrorState, PageStatesTemplate } from "./templates/page-states";
-export { SettingsSection, SettingsTemplate } from "./templates/settings-page";
 /* Helpers the previews and apps need alongside the components. */
 export { useListData } from "react-stately";
 export { useForm } from "react-hook-form";

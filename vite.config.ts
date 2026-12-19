@@ -13,7 +13,7 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ],
-    // "@/…" is src/, for example "@/components/ui" and "@/api/db".
+    // "@/…" is src/, for example "@/components/ui" and "@/components/ui/icons".
     resolve: { alias: { "@": at("./src") } },
     server: { port: 5173 },
 });
