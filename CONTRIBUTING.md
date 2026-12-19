@@ -1,10 +1,10 @@
 # Contributing to Compass
 
-Compass is an issue tracker, with its own set of components in `src/components/ui/`. Most of this guide is about those components, because the app stays simple when they do the work.
+Compass is a set of components in `src/components/ui/`, with the pages that document them. This guide is about those components.
 
 ## Working on the app
 
-- Pages are in `src/routes/`, their building blocks in `src/features/`, and the data layer in `src/api/`. Run it with `npm run dev`; read "How the app is put together" in `README.md` first.
+- The component pages are in `src/features/component-docs/` and their routes in `src/routes/`. Run them with `npm run dev`; read "How it is put together" in `README.md` first.
 - Build screens from Compass components. If the app needs a component that is missing, add it to `src/components/ui/` (below) so it gets docs and tests, then use it.
 - Keep shareable state in the URL, server data in TanStack Query, and changes optimistic with a rollback and a toast on failure.
 - Don't add a library for something the Compass components already do (dates, drag and drop, command palette, virtualized lists, styling).

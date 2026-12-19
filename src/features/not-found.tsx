@@ -10,11 +10,11 @@ export const NotFound = () => (
             </EmptyState.Header>
             <EmptyState.Content>
                 <EmptyState.Title>Page not found</EmptyState.Title>
-                <EmptyState.Description>There's no page at this address. Check it for typos, or go back home.</EmptyState.Description>
+                <EmptyState.Description>There's no page at this address. Check it for typos, or go back to the components.</EmptyState.Description>
             </EmptyState.Content>
             <EmptyState.Footer>
-                <Button variant="secondary" href="/for-you">
-                    Go home
+                <Button variant="secondary" href="/components">
+                    Go to the components
                 </Button>
             </EmptyState.Footer>
         </EmptyState>

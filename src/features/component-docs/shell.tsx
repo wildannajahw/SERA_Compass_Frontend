@@ -122,9 +122,6 @@ export const DocsShell = ({ query, onQueryChange, children }: { query: string; o
                         )}
                     </p>
                     <div className="ml-auto flex items-center gap-2">
-                        <Button href="/" variant="tertiary" size="sm" iconLeading={Icons.ArrowLeft}>
-                            Back to the app
-                        </Button>
                         <Button variant="secondary" size="sm" iconLeading={theme === "dark" ? Icons.Sun : Icons.Moon} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
                             {theme === "dark" ? "Light" : "Dark"}
                         </Button>

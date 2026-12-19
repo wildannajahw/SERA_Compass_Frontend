@@ -413,7 +413,6 @@ test("Board: moves cards with the keyboard and the mouse, warns over a limit and
   expect(errors).toEqual([]);
 });
 
-
 test("IssueCard: the whole card opens the issue, with one tab stop and readable details", async ({ page }) => {
   const errors = await open(page, "IssueCard", 1100, 950);
   const log = page.getByTestId("log");
@@ -740,53 +739,3 @@ test("RichTextEditor: formats from the toolbar, the keyboard and typing shortcut
   expect(errors).toEqual([]);
 });
 
-test("IssueDetailTemplate: edits the title and description, reassigns, and posts a comment that mentions someone", async ({ page }) => {
-  const errors = await open(page, "IssueDetailTemplate", 1280, 1180);
-
-  // The title is the page's heading and is edited in place.
-  await page.getByRole("button", { name: /^Edit Title:/ }).click();
-  await page.keyboard.type("Refund email uses USD");
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Refund email uses USD");
-
-  // The description is read-only until Edit is pressed; Cancel drops the change and Save keeps it.
-  const description = page.getByRole("region", { name: "Description" });
-  await expect(description.getByRole("textbox")).toHaveAttribute("contenteditable", "false");
-  await description.getByRole("button", { name: "Edit" }).click();
-  await expect(description.getByRole("textbox")).toBeFocused();
-  await page.keyboard.type(" Dropped.");
-  await description.getByRole("button", { name: "Cancel" }).click();
-  await expect(description).not.toContainText("Dropped.");
-  await description.getByRole("button", { name: "Edit" }).click();
-  await expect(description.getByRole("textbox")).toBeFocused();
-  await page.keyboard.type(" Kept.");
-  await description.getByRole("button", { name: "Save description" }).click();
-  await expect(description.getByRole("textbox")).toHaveAttribute("contenteditable", "false");
-  await expect(description).toContainText("Kept.");
-
-  // Details: reassign to yourself and change the status.
-  await page.getByRole("button", { name: "Assignee: Ravi Menon" }).click();
-  await page.getByRole("option", { name: /Dana Whitfield/ }).click();
-  await expect(page.getByRole("button", { name: "Assignee: Dana Whitfield" })).toBeVisible();
-  await page.getByRole("button", { name: /Status/ }).click();
-  await page.getByRole("option", { name: "In review" }).click();
-  await expect(page.getByRole("button", { name: /Status/ })).toContainText("In review");
-
-  // Comments: the button is off until something is typed; a mention is saved, shown in the feed and added to the watchers.
-  const comments = page.getByRole("region", { name: "Comments" }).first();
-  const post = comments.getByRole("button", { name: "Comment", exact: true });
-  await expect(post).toBeDisabled();
-  await expect(page.getByRole("button", { name: /^Watchers:/ })).toHaveAccessibleName("Watchers: Dana Whitfield, Lea Okafor");
-  await comments.getByRole("textbox", { name: "Add a comment" }).click();
-  await page.keyboard.type("Can you check this @Mei");
-  await page.keyboard.press("Enter");
-  await post.click();
-  const feed = comments.getByRole("listitem");
-  await expect(feed).toHaveCount(3);
-  await expect(feed.first()).toContainText("Dana Whitfield commented");
-  await expect(feed.first().locator('[data-type="mention"]')).toHaveText("@Mei Tanaka");
-  await expect(page.getByRole("button", { name: /^Watchers:/ })).toHaveAccessibleName("Watchers: Dana Whitfield, Lea Okafor, Mei Tanaka");
-  await expect(comments.getByRole("textbox", { name: "Add a comment" })).toHaveText("");
-  await expect(post).toBeDisabled();
-  expect(errors).toEqual([]);
-});

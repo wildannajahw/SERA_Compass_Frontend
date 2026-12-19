@@ -3,7 +3,7 @@ import { Outlet, createRootRouteWithContext, useRouter } from "@tanstack/react-r
 import { RouterProvider as AriaRouterProvider } from "react-aria-components";
 import { Toaster } from "@/components/ui";
 
-// The root draws nothing of its own: the signed-in pages get their shell from `_app.tsx`, and `/login` stands alone.
+// The root draws nothing of its own: the component pages get their shell from `_docs.tsx`.
 const Root = () => {
     const router = useRouter();
     return (

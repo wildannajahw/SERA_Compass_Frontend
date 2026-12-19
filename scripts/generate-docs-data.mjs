@@ -16,7 +16,7 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 // 1. Props from the TypeScript source.
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".tsx") ? [join(dir, e.name)] : []));
 const ui = join(root, "src/components/ui");
-const files = ["base", "application", "foundations", "shared-assets", "compass", "templates"].flatMap((dir) => walk(join(ui, dir)));
+const files = ["base", "application", "foundations", "shared-assets", "compass"].flatMap((dir) => walk(join(ui, dir)));
 // React Aria props worth showing; the rest of its several hundred inherited props (DOM attributes, low-level events) are left out.
 const ARIA = new Set("isDisabled isRequired isInvalid isReadOnly autoFocus name value defaultValue onChange placeholder isOpen defaultOpen onOpenChange selectedKeys defaultSelectedKeys onSelectionChange selectionMode selectedKey defaultSelectedKey disallowEmptySelection minValue maxValue step isSelected defaultSelected isIndeterminate onPress href target type orientation disabledKeys placement offset delay closeDelay isDismissable isKeyboardDismissDisabled granularity maxLength items onAction sortDescriptor onSortChange formatOptions description errorMessage validate inputMode autoComplete rows".split(" "));
 const parser = docgen.withCustomConfig(join(root, "tsconfig.json"), {

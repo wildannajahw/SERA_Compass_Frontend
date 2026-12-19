@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.PORT ?? 4173);
-const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".png": "image/png" };
+const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".woff2": "font/woff2", ".png": "image/png", ".svg": "image/svg+xml" };
 const HEAD = `<link rel="stylesheet" href="/.build/compass.css">
 <script src="/.build/react.js"></script><script src="/.build/react-dom.js"></script>
 <script src="/.build/icons.js"></script><script src="/.build/compass.js"></script>`;

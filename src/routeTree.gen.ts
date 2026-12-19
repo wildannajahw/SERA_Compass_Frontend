@@ -9,90 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as DocsRouteImport } from './routes/_docs'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
-import { Route as AppSplatRouteImport } from './routes/_app.$'
-import { Route as AppDashboardsRouteImport } from './routes/_app.dashboards'
-import { Route as AppFiltersRouteImport } from './routes/_app.filters'
-import { Route as AppForYouRouteImport } from './routes/_app.for-you'
-import { Route as AppHelpRouteImport } from './routes/_app.help'
-import { Route as AppInboxRouteImport } from './routes/_app.inbox'
-import { Route as AppMyIssuesRouteImport } from './routes/_app.my-issues'
-import { Route as AppSettingsRouteImport } from './routes/_app.settings'
-import { Route as AppIssuesNewRouteImport } from './routes/_app.issues.new'
 import { Route as DocsComponentsIndexRouteImport } from './routes/_docs.components.index'
 import { Route as DocsComponentsNameRouteImport } from './routes/_docs.components.$name'
 import { Route as DocsFoundationsIndexRouteImport } from './routes/_docs.foundations.index'
 import { Route as DocsFoundationsNameRouteImport } from './routes/_docs.foundations.$name'
-import { Route as AppProjectsProjectKeyBacklogRouteImport } from './routes/_app.projects.$projectKey.backlog'
-import { Route as AppProjectsProjectKeyBoardRouteImport } from './routes/_app.projects.$projectKey.board'
-import { Route as AppProjectsProjectKeyIssuesRouteImport } from './routes/_app.projects.$projectKey.issues'
-import { Route as AppProjectsProjectKeyBoardIssueKeyRouteImport } from './routes/_app.projects.$projectKey.board.$issueKey'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsRoute = DocsRouteImport.update({
   id: '/_docs',
   getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSplatRoute = AppSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppDashboardsRoute = AppDashboardsRouteImport.update({
-  id: '/dashboards',
-  path: '/dashboards',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppFiltersRoute = AppFiltersRouteImport.update({
-  id: '/filters',
-  path: '/filters',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppForYouRoute = AppForYouRouteImport.update({
-  id: '/for-you',
-  path: '/for-you',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppHelpRoute = AppHelpRouteImport.update({
-  id: '/help',
-  path: '/help',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppInboxRoute = AppInboxRouteImport.update({
-  id: '/inbox',
-  path: '/inbox',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMyIssuesRoute = AppMyIssuesRouteImport.update({
-  id: '/my-issues',
-  path: '/my-issues',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppIssuesNewRoute = AppIssuesNewRouteImport.update({
-  id: '/issues/new',
-  path: '/issues/new',
-  getParentRoute: () => AppRoute,
 } as any)
 const DocsComponentsIndexRoute = DocsComponentsIndexRouteImport.update({
   id: '/components/',
@@ -114,178 +51,81 @@ const DocsFoundationsNameRoute = DocsFoundationsNameRouteImport.update({
   path: '/foundations/$name',
   getParentRoute: () => DocsRoute,
 } as any)
-const AppProjectsProjectKeyBacklogRoute =
-  AppProjectsProjectKeyBacklogRouteImport.update({
-    id: '/projects/$projectKey/backlog',
-    path: '/projects/$projectKey/backlog',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppProjectsProjectKeyBoardRoute =
-  AppProjectsProjectKeyBoardRouteImport.update({
-    id: '/projects/$projectKey/board',
-    path: '/projects/$projectKey/board',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppProjectsProjectKeyIssuesRoute =
-  AppProjectsProjectKeyIssuesRouteImport.update({
-    id: '/projects/$projectKey/issues',
-    path: '/projects/$projectKey/issues',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppProjectsProjectKeyBoardIssueKeyRoute =
-  AppProjectsProjectKeyBoardIssueKeyRouteImport.update({
-    id: '/$issueKey',
-    path: '/$issueKey',
-    getParentRoute: () => AppProjectsProjectKeyBoardRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/login': typeof LoginRoute
-  '/$': typeof AppSplatRoute
-  '/dashboards': typeof AppDashboardsRoute
-  '/filters': typeof AppFiltersRoute
-  '/for-you': typeof AppForYouRoute
-  '/help': typeof AppHelpRoute
-  '/inbox': typeof AppInboxRoute
-  '/my-issues': typeof AppMyIssuesRoute
-  '/settings': typeof AppSettingsRoute
-  '/issues/new': typeof AppIssuesNewRoute
+  '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/components/$name': typeof DocsComponentsNameRoute
   '/foundations/$name': typeof DocsFoundationsNameRoute
   '/components/': typeof DocsComponentsIndexRoute
   '/foundations/': typeof DocsFoundationsIndexRoute
-  '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
-  '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
-  '/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
-  '/projects/$projectKey/board/$issueKey': typeof AppProjectsProjectKeyBoardIssueKeyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof AppIndexRoute
-  '/login': typeof LoginRoute
-  '/$': typeof AppSplatRoute
-  '/dashboards': typeof AppDashboardsRoute
-  '/filters': typeof AppFiltersRoute
-  '/for-you': typeof AppForYouRoute
-  '/help': typeof AppHelpRoute
-  '/inbox': typeof AppInboxRoute
-  '/my-issues': typeof AppMyIssuesRoute
-  '/settings': typeof AppSettingsRoute
-  '/issues/new': typeof AppIssuesNewRoute
+  '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/components/$name': typeof DocsComponentsNameRoute
   '/foundations/$name': typeof DocsFoundationsNameRoute
   '/components': typeof DocsComponentsIndexRoute
   '/foundations': typeof DocsFoundationsIndexRoute
-  '/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
-  '/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
-  '/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
-  '/projects/$projectKey/board/$issueKey': typeof AppProjectsProjectKeyBoardIssueKeyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
+  '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/_docs': typeof DocsRouteWithChildren
-  '/login': typeof LoginRoute
-  '/_app/$': typeof AppSplatRoute
-  '/_app/dashboards': typeof AppDashboardsRoute
-  '/_app/filters': typeof AppFiltersRoute
-  '/_app/for-you': typeof AppForYouRoute
-  '/_app/help': typeof AppHelpRoute
-  '/_app/inbox': typeof AppInboxRoute
-  '/_app/my-issues': typeof AppMyIssuesRoute
-  '/_app/settings': typeof AppSettingsRoute
-  '/_app/': typeof AppIndexRoute
-  '/_app/issues/new': typeof AppIssuesNewRoute
   '/_docs/components/$name': typeof DocsComponentsNameRoute
   '/_docs/foundations/$name': typeof DocsFoundationsNameRoute
   '/_docs/components/': typeof DocsComponentsIndexRoute
   '/_docs/foundations/': typeof DocsFoundationsIndexRoute
-  '/_app/projects/$projectKey/backlog': typeof AppProjectsProjectKeyBacklogRoute
-  '/_app/projects/$projectKey/board': typeof AppProjectsProjectKeyBoardRouteWithChildren
-  '/_app/projects/$projectKey/issues': typeof AppProjectsProjectKeyIssuesRoute
-  '/_app/projects/$projectKey/board/$issueKey': typeof AppProjectsProjectKeyBoardIssueKeyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/login'
     | '/$'
-    | '/dashboards'
-    | '/filters'
-    | '/for-you'
-    | '/help'
-    | '/inbox'
-    | '/my-issues'
-    | '/settings'
-    | '/issues/new'
     | '/components/$name'
     | '/foundations/$name'
     | '/components/'
     | '/foundations/'
-    | '/projects/$projectKey/backlog'
-    | '/projects/$projectKey/board'
-    | '/projects/$projectKey/issues'
-    | '/projects/$projectKey/board/$issueKey'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/login'
     | '/$'
-    | '/dashboards'
-    | '/filters'
-    | '/for-you'
-    | '/help'
-    | '/inbox'
-    | '/my-issues'
-    | '/settings'
-    | '/issues/new'
     | '/components/$name'
     | '/foundations/$name'
     | '/components'
     | '/foundations'
-    | '/projects/$projectKey/backlog'
-    | '/projects/$projectKey/board'
-    | '/projects/$projectKey/issues'
-    | '/projects/$projectKey/board/$issueKey'
   id:
     | '__root__'
-    | '/_app'
+    | '/'
+    | '/$'
     | '/_docs'
-    | '/login'
-    | '/_app/$'
-    | '/_app/dashboards'
-    | '/_app/filters'
-    | '/_app/for-you'
-    | '/_app/help'
-    | '/_app/inbox'
-    | '/_app/my-issues'
-    | '/_app/settings'
-    | '/_app/'
-    | '/_app/issues/new'
     | '/_docs/components/$name'
     | '/_docs/foundations/$name'
     | '/_docs/components/'
     | '/_docs/foundations/'
-    | '/_app/projects/$projectKey/backlog'
-    | '/_app/projects/$projectKey/board'
-    | '/_app/projects/$projectKey/issues'
-    | '/_app/projects/$projectKey/board/$issueKey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   DocsRoute: typeof DocsRouteWithChildren
-  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_docs': {
@@ -294,83 +134,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/': {
-      id: '/_app/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/$': {
-      id: '/_app/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof AppSplatRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/dashboards': {
-      id: '/_app/dashboards'
-      path: '/dashboards'
-      fullPath: '/dashboards'
-      preLoaderRoute: typeof AppDashboardsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/filters': {
-      id: '/_app/filters'
-      path: '/filters'
-      fullPath: '/filters'
-      preLoaderRoute: typeof AppFiltersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/for-you': {
-      id: '/_app/for-you'
-      path: '/for-you'
-      fullPath: '/for-you'
-      preLoaderRoute: typeof AppForYouRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/help': {
-      id: '/_app/help'
-      path: '/help'
-      fullPath: '/help'
-      preLoaderRoute: typeof AppHelpRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/inbox': {
-      id: '/_app/inbox'
-      path: '/inbox'
-      fullPath: '/inbox'
-      preLoaderRoute: typeof AppInboxRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/my-issues': {
-      id: '/_app/my-issues'
-      path: '/my-issues'
-      fullPath: '/my-issues'
-      preLoaderRoute: typeof AppMyIssuesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/settings': {
-      id: '/_app/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/issues/new': {
-      id: '/_app/issues/new'
-      path: '/issues/new'
-      fullPath: '/issues/new'
-      preLoaderRoute: typeof AppIssuesNewRouteImport
-      parentRoute: typeof AppRoute
     }
     '/_docs/components/': {
       id: '/_docs/components/'
@@ -400,85 +163,8 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsFoundationsNameRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/_app/projects/$projectKey/backlog': {
-      id: '/_app/projects/$projectKey/backlog'
-      path: '/projects/$projectKey/backlog'
-      fullPath: '/projects/$projectKey/backlog'
-      preLoaderRoute: typeof AppProjectsProjectKeyBacklogRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/projects/$projectKey/board': {
-      id: '/_app/projects/$projectKey/board'
-      path: '/projects/$projectKey/board'
-      fullPath: '/projects/$projectKey/board'
-      preLoaderRoute: typeof AppProjectsProjectKeyBoardRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/projects/$projectKey/issues': {
-      id: '/_app/projects/$projectKey/issues'
-      path: '/projects/$projectKey/issues'
-      fullPath: '/projects/$projectKey/issues'
-      preLoaderRoute: typeof AppProjectsProjectKeyIssuesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/projects/$projectKey/board/$issueKey': {
-      id: '/_app/projects/$projectKey/board/$issueKey'
-      path: '/$issueKey'
-      fullPath: '/projects/$projectKey/board/$issueKey'
-      preLoaderRoute: typeof AppProjectsProjectKeyBoardIssueKeyRouteImport
-      parentRoute: typeof AppProjectsProjectKeyBoardRoute
-    }
   }
 }
-
-interface AppProjectsProjectKeyBoardRouteChildren {
-  AppProjectsProjectKeyBoardIssueKeyRoute: typeof AppProjectsProjectKeyBoardIssueKeyRoute
-}
-
-const AppProjectsProjectKeyBoardRouteChildren: AppProjectsProjectKeyBoardRouteChildren =
-  {
-    AppProjectsProjectKeyBoardIssueKeyRoute:
-      AppProjectsProjectKeyBoardIssueKeyRoute,
-  }
-
-const AppProjectsProjectKeyBoardRouteWithChildren =
-  AppProjectsProjectKeyBoardRoute._addFileChildren(
-    AppProjectsProjectKeyBoardRouteChildren,
-  )
-
-interface AppRouteChildren {
-  AppSplatRoute: typeof AppSplatRoute
-  AppDashboardsRoute: typeof AppDashboardsRoute
-  AppFiltersRoute: typeof AppFiltersRoute
-  AppForYouRoute: typeof AppForYouRoute
-  AppHelpRoute: typeof AppHelpRoute
-  AppInboxRoute: typeof AppInboxRoute
-  AppMyIssuesRoute: typeof AppMyIssuesRoute
-  AppSettingsRoute: typeof AppSettingsRoute
-  AppIndexRoute: typeof AppIndexRoute
-  AppIssuesNewRoute: typeof AppIssuesNewRoute
-  AppProjectsProjectKeyBacklogRoute: typeof AppProjectsProjectKeyBacklogRoute
-  AppProjectsProjectKeyBoardRoute: typeof AppProjectsProjectKeyBoardRouteWithChildren
-  AppProjectsProjectKeyIssuesRoute: typeof AppProjectsProjectKeyIssuesRoute
-}
-
-const AppRouteChildren: AppRouteChildren = {
-  AppSplatRoute: AppSplatRoute,
-  AppDashboardsRoute: AppDashboardsRoute,
-  AppFiltersRoute: AppFiltersRoute,
-  AppForYouRoute: AppForYouRoute,
-  AppHelpRoute: AppHelpRoute,
-  AppInboxRoute: AppInboxRoute,
-  AppMyIssuesRoute: AppMyIssuesRoute,
-  AppSettingsRoute: AppSettingsRoute,
-  AppIndexRoute: AppIndexRoute,
-  AppIssuesNewRoute: AppIssuesNewRoute,
-  AppProjectsProjectKeyBacklogRoute: AppProjectsProjectKeyBacklogRoute,
-  AppProjectsProjectKeyBoardRoute: AppProjectsProjectKeyBoardRouteWithChildren,
-  AppProjectsProjectKeyIssuesRoute: AppProjectsProjectKeyIssuesRoute,
-}
-
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 interface DocsRouteChildren {
   DocsComponentsNameRoute: typeof DocsComponentsNameRoute
@@ -497,9 +183,9 @@ const DocsRouteChildren: DocsRouteChildren = {
 const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
+  IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   DocsRoute: DocsRouteWithChildren,
-  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
