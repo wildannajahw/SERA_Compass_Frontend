@@ -19,7 +19,8 @@
     "test:lint-rule": "node --test tests/no-raw-colors.test.mjs tests/feature-boundaries.test.mjs",
     "test:visual": "node scripts/build-preview.mjs && playwright test",
     "test:behavior": "node scripts/build-preview.mjs && playwright test interactions",
-    "test:visual:update": "node scripts/build-preview.mjs && playwright test --update-snapshots"
+    "test:visual:update": "node scripts/build-preview.mjs && playwright test --update-snapshots",
+    "prepare": "husky"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -68,6 +69,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "husky": "^9.1.7",
     "react": "^19.3.1",
     "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.1",

@@ -1,0 +1,9 @@
+# Fail on the first command that fails: without this the hook's exit status is only
+# the last line's, and a lint error would pass as long as the tests after it passed.
+set -e
+
+# The two Compass lint rules, and the tests that keep them honest. The tests run here
+# because a broken feature-boundaries.js reports nothing and would wave bad imports
+# through silently. Together about three seconds.
+npm run lint
+npm run test:lint-rule

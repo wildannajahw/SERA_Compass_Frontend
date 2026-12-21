@@ -1,0 +1,6 @@
+set -e
+
+# Slower than the pre-commit hook (about ten seconds) and it regenerates
+# src/features/component-docs/.generated/data.json through pretypecheck, so it runs
+# once per push rather than on every commit.
+npm run typecheck

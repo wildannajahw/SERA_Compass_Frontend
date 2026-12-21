@@ -37,7 +37,14 @@ A design system owner replies within a week: accept, adjust, or keep it local to
 - Add a card for it to the Compass design system page so designers can see it.
 - Add it to the docs: `docs/content/<Name>.md` (one summary sentence, then bullets on how to use it) and an entry in `src/features/component-docs/registry.tsx`. Check its page at http://localhost:5173/components with `npm run dev`.
 
-## Checks every pull request must pass
+## Checks every change must pass
+
+Two git hooks run some of these for you, installed by Husky on `npm install`. They are a convenience, not a gate: `--no-verify` skips them, and nothing runs on the server, so the list below is still yours to clear.
+
+| Hook | Runs | Takes |
+|---|---|---|
+| `pre-commit` | `npm run lint`, `npm run test:lint-rule` | about 3s |
+| `pre-push` | `npm run typecheck` | about 10s |
 
 - `npm run typecheck`, `npm run lint`, `npm run test:lint-rule`, `npm run build`
 - `npm run test:visual` (screenshots and behavior tests): if the change is meant to look different, update the baselines (see docs/design-system.md) and say so in the pull request.
