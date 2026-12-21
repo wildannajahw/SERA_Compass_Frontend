@@ -44,7 +44,16 @@ Two git hooks run some of these for you, installed by Husky on `npm install`. Th
 | Hook | Runs | Takes |
 |---|---|---|
 | `pre-commit` | `npm run lint`, `npm run test:lint-rule` | about 3s |
+| `commit-msg` | the subject format below | instant |
 | `pre-push` | `npm run typecheck` | about 10s |
+
+A commit subject reads:
+
+```text
+ver:<x.y.z> ticket:<id> msg:<what changed>
+```
+
+for example `ver:0.1.0 ticket:SERA-412 msg:Add a WIP limit warning to Board`. `ver` is a semantic version, `ticket` is an issue key with no spaces — write `none` when the work has no ticket — and `msg` runs to the end of the line. Put the detail in the body, after a blank line, where nothing is checked. Merges, reverts and the fixup commits `git rebase --autosquash` writes are left alone, since git writes those subjects itself.
 
 - `npm run typecheck`, `npm run lint`, `npm run test:lint-rule`, `npm run build`
 - `npm run test:visual` (screenshots and behavior tests): if the change is meant to look different, update the baselines (see docs/design-system.md) and say so in the pull request.

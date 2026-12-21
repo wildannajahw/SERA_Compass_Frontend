@@ -1,0 +1,4 @@
+set -e
+
+# The subject must read: ver:<x.y.z> ticket:<id> msg:<what changed>
+node scripts/check-commit-message.mjs "$1"
