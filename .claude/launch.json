@@ -9,15 +9,6 @@
         "dev"
       ],
       "port": 5173
-    },
-    {
-      "name": "docs",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "docs"
-      ],
-      "port": 4173
     }
   ]
 }

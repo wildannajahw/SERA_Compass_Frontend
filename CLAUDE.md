@@ -1,6 +1,6 @@
 # Compass
 
-Compass is a component library (built for a Jira-style issue tracker: boards, issues, comments) and the pages that document it, both in `src/`. The issue tracker's own screens and page templates were removed; what runs is the component reference at `/components`. Full background: README.md, docs/design-system.md (components, tokens, tests), CONTRIBUTING.md, CHANGELOG.md, and docs/stack-research.md (why this stack).
+Compass is a component library (built for a Jira-style issue tracker: boards, issues, comments) and the pages that document it, both in `src/`. The issue tracker's own screens and page templates were removed; what runs is the component reference at `/components`. Full background: README.md, docs/design-system.md (components, tokens, tests), docs/architecture.md (how the app layer is arranged), CONTRIBUTING.md, CHANGELOG.md, and docs/stack-research.md (why this stack).
 
 ## Commands
 
@@ -35,6 +35,20 @@ Everything imports through `@/…`, which is `src/`.
 - State that should survive a refresh or be shareable (the list filter, for example) goes in the URL: route params, or search params declared with Zod in the route's `validateSearch`. No separate URL-state library.
 - Use `@internationalized/date` and `Intl` for dates. Don't add date-fns, dnd-kit, cmdk, another icon package, or another component or styling library: the Compass components already cover them. Don't copy components from Untitled UI, shadcn/ui or other libraries; use them as reference only and write our own.
 - It is a client-rendered app. Don't add server rendering or a meta-framework.
+
+## Rules for the app layer
+
+Full reference: `docs/architecture.md`. `npm run lint` enforces most of it through `compass/feature-boundaries`.
+
+- A feature is a vertical slice under `src/features/<feature>/`, with `index.ts` as its public API. Routes and other features import `@/features/<feature>` and nothing deeper.
+- Inside a slice, dependencies point inward: `presentation` → `application` → `domain`, with `infrastructure` implementing the ports `application` declares. Nothing points at `infrastructure`.
+- `domain/` is plain TypeScript: no React, no TanStack, no React Aria, no `@/components/ui`, no `@/lib/http`, no `@/hooks`.
+- `presentation/` is the only layer that imports `@/components/ui`. `infrastructure/` is the only place `@/lib/http` and `fetch` may appear.
+- A feature only has the layers it has earned, and never an empty one. Most start as `presentation/` and `index.ts`. `component-docs` is presentation only, and correct as it stands.
+- A use case that only forwards to a gateway is deleted. A DTO that is structurally identical to its domain type gets no mapper and no second type.
+- Query keys and `queryOptions` live in `application/` and are exported from `index.ts`; no component builds a key. Route loaders read the query cache, so a loader and its screen must land on one entry.
+- Nothing in `src/components/ui/` may import `@/features/…`, `@/routes`, `@tanstack/react-query` or `@tanstack/react-router`. Components take what they need as props.
+- New feature: `node scripts/new-feature.mjs <name> --layers presentation,…`.
 
 ## Rules for components
 

@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { FoundationPage } from "@/features/component-docs/foundations";
-import { NotFound, findFoundation } from "@/features/component-docs/pages";
-import { useDocsTheme } from "@/features/component-docs/shell";
+import { FoundationPage, NotFound, findFoundation, useDocsTheme } from "@/features/component-docs";
 
 const Foundation = () => {
     const { name } = Route.useParams();

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComponentPage, NotFound, findPage } from "@/features/component-docs/pages";
+import { ComponentPage, NotFound, findPage } from "@/features/component-docs";
 
 const Component = () => {
     const { name } = Route.useParams();

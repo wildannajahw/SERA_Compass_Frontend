@@ -8,7 +8,7 @@ import * as ReactDOM from "react-dom";
 import * as Icons from "@/components/ui/icons";
 import * as Compass from "@/components/ui";
 import { cx } from "@/utils/cx";
-import generated from "./.generated/data.json";
+import generated from "../.generated/data.json";
 import type { PropDoc } from "./playground";
 
 interface Example {

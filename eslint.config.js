@@ -16,6 +16,9 @@ export default [
     rules: {
       // Only semantic color tokens in class names.
       "compass/no-raw-colors": "error",
+      // The library stays app-agnostic; a feature is reached through its public API.
+      // `features` declares the edges between features: { board: ["issues"] }.
+      "compass/feature-boundaries": ["error", { features: {} }],
       "react-hooks/rules-of-hooks": "error",
     },
   },

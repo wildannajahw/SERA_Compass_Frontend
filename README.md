@@ -29,7 +29,7 @@ The component pages open at http://localhost:5173/components.
 | Dates | `@internationalized/date` and `Intl` |
 | Tests | Playwright (component behavior and screenshots) |
 
-The reasoning and sources behind these choices are in `docs/stack-research.md`.
+The reasoning and sources behind these choices are in `docs/stack-research.md`. How the app layer is arranged — feature slices, the layers inside one, and which boundaries the linter enforces — is in `docs/architecture.md`.
 
 ## What's in the repo
 
@@ -39,10 +39,11 @@ The reasoning and sources behind these choices are in `docs/stack-research.md`.
 | `src/features/` | The component pages at `/components`, in `component-docs/`. |
 | `src/components/ui/` | The Compass components. `index.ts` lists everything that can be imported. |
 | `src/styles/` | The one global stylesheet (`index.css`), the theme and token CSS, and `tokens.json`. |
+| `src/lib/` | Shared transport: `http.ts`, importable only from a feature's `infrastructure/`. |
 | `src/fonts/`, `src/hooks/`, `src/utils/` | Fonts, shared hooks and helpers. |
-| `docs/` | What the component pages read: guidance for each component in `content/`, and one example page per component in `previews/`. Also `design-system.md` and `stack-research.md`. |
+| `docs/` | What the component pages read: guidance for each component in `content/`, and one example page per component in `previews/`. Also `design-system.md`, `architecture.md` and `stack-research.md`. |
 | `tests/` | Playwright tests for the components, and tests for the lint rule. |
-| `scripts/` | Reads the props, guidance and examples the component pages show, serves the test previews, and writes the static-host fallbacks after a build. |
+| `scripts/` | Reads the props, guidance and examples the component pages show, serves the test previews, writes the static-host fallbacks and the font licence after a build, and scaffolds a feature (`new-feature.mjs`). |
 | `eslint-rules/` | The rule that allows only semantic color classes. |
 
 In code, `@/…` is `src/`: `import { Button } from "@/components/ui"`, `import { Plus } from "@/components/ui/icons"`.
