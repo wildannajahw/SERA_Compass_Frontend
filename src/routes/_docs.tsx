@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { DocsShell } from "@/features/component-docs/shell";
+import { DocsShell } from "@/features/component-docs";
 
 // The component pages. They sit outside `_app.tsx`: no session, no app sidebar, because they
 // document the design system rather than the issue tracker.

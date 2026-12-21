@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { INDEX_PATH } from "@/features/component-docs/paths";
+import { INDEX_PATH } from "@/features/component-docs";
 
 // The component pages are the whole app: send the root address to their index.
 export const Route = createFileRoute("/")({

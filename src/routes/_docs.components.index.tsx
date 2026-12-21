@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Index } from "@/features/component-docs/pages";
+import { Index } from "@/features/component-docs";
 
 const ComponentsIndex = () => {
     const { q } = Route.useSearch();
